@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
 
 /** Draws the glowing picture on the front of a switched-on TV. */
 public class TvRenderer implements BlockEntityRenderer<TvBlockEntity, TvRenderer.State> {
@@ -41,7 +42,8 @@ public class TvRenderer implements BlockEntityRenderer<TvBlockEntity, TvRenderer
         if (state.picture == null) return;   // switched off: just the dark glass of the model
         poseStack.pushPose();
         poseStack.translate(0.5F, 0.0F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.turn));
+        // Minecraft 26.3 PoseStack accepts a Matrix4fc, not a Quaternionf.
+        poseStack.mulPose(new Matrix4f().rotationY((float) Math.toRadians(state.turn)));
         poseStack.translate(-0.5F, 0.0F, -0.5F);
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.picture), (pose, buffer) -> {
             float left = 13 / 16F, right = 5 / 16F, bottom = 2 / 16F, top = 10 / 16F, z = 1.95F / 16F;
