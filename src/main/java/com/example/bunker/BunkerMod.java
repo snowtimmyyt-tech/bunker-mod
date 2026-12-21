@@ -93,11 +93,14 @@ public class BunkerMod implements ModInitializer {
         glowProp("restraint_chair", PropBlock.Kind.PROP, true, 0, 3, 0, 3, 13, 16, 13);
         glowProp("fuse_box", PropBlock.Kind.FUSE, false, 0, 3, 3, 13, 13, 14, 16);
 
-        Block tv = block("old_tv", TvBlock::new, BlockBehaviour.Properties.of()
-                .strength(1.5F).sound(SoundType.WOOD).noOcclusion().lightLevel(state -> state.getValue(TvBlock.ON) ? 7 : 0));
-        item("old_tv", p -> new BlockItem(tv, p), new Item.Properties().useBlockDescriptionPrefix());
+        List<Block> televisionBlocks = new ArrayList<>();
+        Block tv = registerTelevision("old_tv", false, 0);
+        televisionBlocks.add(tv);
+        // 25 additional vintage CRT/VCR combinations and 25 modern flat-screen/VCR combinations.
+        for (int i = 1; i <= 25; i++) televisionBlocks.add(registerTelevision("vintage_tv_" + String.format("%02d", i), false, i));
+        for (int i = 1; i <= 25; i++) televisionBlocks.add(registerTelevision("modern_tv_" + String.format("%02d", i), true, i));
         tvEntity = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("old_tv"),
-                FabricBlockEntityTypeBuilder.create(TvBlockEntity::new, tv).build());
+                FabricBlockEntityTypeBuilder.create(TvBlockEntity::new, televisionBlocks.toArray(Block[]::new)).build());
         TvCommand.register();
 
         Item horrorIcon = ITEMS.get(firstHorror);
@@ -113,6 +116,14 @@ public class BunkerMod implements ModInitializer {
                 .icon(() -> new ItemStack(icon))
                 .displayItems((params, output) -> ITEMS.subList(0, firstHorror).forEach(output::accept))
                 .build());
+    }
+
+    private static Block registerTelevision(String name, boolean modern, int style) {
+        Block tv = block(name, TvBlock::new, BlockBehaviour.Properties.of()
+                .strength(1.5F).sound(modern ? SoundType.METAL : SoundType.WOOD).noOcclusion()
+                .lightLevel(state -> state.getValue(TvBlock.ON) ? 7 : 0));
+        item(name, p -> new BlockItem(tv, p), new Item.Properties().useBlockDescriptionPrefix());
+        return tv;
     }
 
     private static void structure(String name, Function<BlockBehaviour.Properties, Block> factory, boolean seeThrough) {
