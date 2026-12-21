@@ -26,6 +26,7 @@ import java.util.function.Function;
 public class BunkerMod implements ModInitializer {
     private static final List<Item> ITEMS = new ArrayList<>();
     public static BlockEntityType<TvBlockEntity> tvEntity;
+    public static BlockEntityType<RadioBlockEntity> radioEntity;
 
     @Override
     public void onInitialize() {
@@ -136,6 +137,18 @@ public class BunkerMod implements ModInitializer {
         tvEntity = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("old_tv"),
                 FabricBlockEntityTypeBuilder.create(TvBlockEntity::new, televisionBlocks.toArray(Block[]::new)).build());
         TvCommand.register();
+
+        List<Block> radioBlocks = new ArrayList<>();
+        for (String radioName : new String[]{"old_radio", "cathedral_radio", "boombox", "transistor_radio", "military_radio"}) {
+            Block radio = block(radioName, RadioBlock::new, BlockBehaviour.Properties.of()
+                    .strength(1.0F).sound(SoundType.WOOD).noOcclusion()
+                    .lightLevel(state -> state.getValue(RadioBlock.ON) ? 3 : 0));
+            item(radioName, p -> new BlockItem(radio, p), new Item.Properties().useBlockDescriptionPrefix());
+            radioBlocks.add(radio);
+        }
+        radioEntity = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("old_radio"),
+                FabricBlockEntityTypeBuilder.create(RadioBlockEntity::new, radioBlocks.toArray(Block[]::new)).build());
+        RadioCommand.register();
 
         Item horrorIcon = ITEMS.get(firstHorror);
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker_horrors"), FabricCreativeModeTab.builder()

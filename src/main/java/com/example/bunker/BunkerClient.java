@@ -23,6 +23,16 @@ public class BunkerClient implements ClientModInitializer {
     public void onInitializeClient() {
         BlockEntityRenderers.register(BunkerMod.tvEntity, context -> new TvRenderer());
         ClientTickEvents.END_CLIENT_TICK.register(TvScreens::tick);
+        ClientTickEvents.END_CLIENT_TICK.register(RadioPlayers::tick);
+        UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
+            if (world.isClientSide() && world.getBlockState(hit.getBlockPos()).getBlock() instanceof RadioBlock
+                    && world.getBlockState(hit.getBlockPos()).getValue(RadioBlock.ON)
+                    && world.getBlockEntity(hit.getBlockPos()) instanceof RadioBlockEntity radio) {
+                Minecraft.getInstance().gui.setScreen(new RadioScreen(hit.getBlockPos(), radio.url()));
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.PASS;
+        });
 
         // The first click powers on through the block's normal server interaction.
         // Clicking an already-powered TV opens this client-only control panel.
