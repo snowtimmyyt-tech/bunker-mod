@@ -1,0 +1,74 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "alarm_off": "bunker:block/alarm_on",
+  "rust": "bunker:block/rust",
+  "particle": "bunker:block/alarm_on"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    2,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    2,
+    5
+   ],
+   "to": [
+    11,
+    8,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#alarm_off"
+    },
+    "south": {
+     "texture": "#alarm_off"
+    },
+    "east": {
+     "texture": "#alarm_off"
+    },
+    "west": {
+     "texture": "#alarm_off"
+    },
+    "up": {
+     "texture": "#alarm_off"
+    },
+    "down": {
+     "texture": "#alarm_off"
+    }
+   }
+  }
+ ]
+}

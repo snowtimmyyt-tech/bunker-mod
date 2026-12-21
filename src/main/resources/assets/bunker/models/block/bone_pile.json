@@ -1,0 +1,170 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "bone": "bunker:block/bone",
+  "skull": "bunker:block/skull",
+  "particle": "bunker:block/bone"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    2
+   ],
+   "to": [
+    12,
+    2,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone"
+    },
+    "south": {
+     "texture": "#bone"
+    },
+    "east": {
+     "texture": "#bone"
+    },
+    "west": {
+     "texture": "#bone"
+    },
+    "up": {
+     "texture": "#bone"
+    },
+    "down": {
+     "texture": "#bone"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0,
+    10
+   ],
+   "to": [
+    15,
+    2,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone"
+    },
+    "south": {
+     "texture": "#bone"
+    },
+    "east": {
+     "texture": "#bone"
+    },
+    "west": {
+     "texture": "#bone"
+    },
+    "up": {
+     "texture": "#bone"
+    },
+    "down": {
+     "texture": "#bone"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    2,
+    3
+   ],
+   "to": [
+    13,
+    4,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone"
+    },
+    "south": {
+     "texture": "#bone"
+    },
+    "east": {
+     "texture": "#bone"
+    },
+    "west": {
+     "texture": "#bone"
+    },
+    "up": {
+     "texture": "#bone"
+    },
+    "down": {
+     "texture": "#bone"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    6
+   ],
+   "to": [
+    4,
+    2,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone"
+    },
+    "south": {
+     "texture": "#bone"
+    },
+    "east": {
+     "texture": "#bone"
+    },
+    "west": {
+     "texture": "#bone"
+    },
+    "up": {
+     "texture": "#bone"
+    },
+    "down": {
+     "texture": "#bone"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0,
+    4
+   ],
+   "to": [
+    11,
+    6,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#skull"
+    },
+    "south": {
+     "texture": "#bone"
+    },
+    "east": {
+     "texture": "#bone"
+    },
+    "west": {
+     "texture": "#bone"
+    },
+    "up": {
+     "texture": "#bone"
+    },
+    "down": {
+     "texture": "#bone"
+    }
+   }
+  }
+ ]
+}

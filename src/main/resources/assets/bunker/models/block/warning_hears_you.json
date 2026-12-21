@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "hears_you": "bunker:block/hears_you",
+  "particle": "bunker:block/hears_you"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    15.8
+   ],
+   "to": [
+    16,
+    16,
+    15.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hears_you",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

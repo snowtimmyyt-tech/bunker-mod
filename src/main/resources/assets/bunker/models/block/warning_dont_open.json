@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "dont_open": "bunker:block/dont_open",
+  "particle": "bunker:block/dont_open"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    15.8
+   ],
+   "to": [
+    16,
+    16,
+    15.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dont_open",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,491 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "bone": "bunker:block/bone",
+  "rust": "bunker:block/rust",
+  "skull": "bunker:block/skull",
+  "particle": "bunker:block/bone"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    1,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "to": [
+    1,
+    15,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    1,
+    15
+   ],
+   "to": [
+    1,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    1,
+    0
+   ],
+   "to": [
+    6,
+    15,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    1,
+    15
+   ],
+   "to": [
+    6,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    1,
+    0
+   ],
+   "to": [
+    11,
+    15,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    1,
+    15
+   ],
+   "to": [
+    11,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    1,
+    0
+   ],
+   "to": [
+    16,
+    15,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    1,
+    15
+   ],
+   "to": [
+    16,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    1,
+    5
+   ],
+   "to": [
+    1,
+    15,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    1,
+    5
+   ],
+   "to": [
+    16,
+    15,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    1,
+    10
+   ],
+   "to": [
+    1,
+    15,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    1,
+    10
+   ],
+   "to": [
+    16,
+    15,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    1,
+    6
+   ],
+   "to": [
+    10,
+    5,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#skull"
+    },
+    "south": {
+     "texture": "#bone"
+    },
+    "east": {
+     "texture": "#bone"
+    },
+    "west": {
+     "texture": "#bone"
+    },
+    "up": {
+     "texture": "#bone"
+    },
+    "down": {
+     "texture": "#bone"
+    }
+   }
+  }
+ ]
+}

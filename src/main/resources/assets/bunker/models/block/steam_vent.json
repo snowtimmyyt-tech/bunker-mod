@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "locker": "bunker:block/locker",
+  "vent_top": "bunker:block/vent_top",
+  "particle": "bunker:block/locker"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#locker"
+    },
+    "south": {
+     "texture": "#locker"
+    },
+    "east": {
+     "texture": "#locker"
+    },
+    "west": {
+     "texture": "#locker"
+    },
+    "up": {
+     "texture": "#vent_top"
+    },
+    "down": {
+     "texture": "#locker"
+    }
+   }
+  }
+ ]
+}

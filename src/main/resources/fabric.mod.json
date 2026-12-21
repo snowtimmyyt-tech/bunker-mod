@@ -1,13 +1,16 @@
 {
  "schemaVersion": 1,
  "id": "bunker",
- "version": "1.1.0",
+ "version": "1.2.0",
  "name": "Bunker Mod",
  "description": "Flickering lights and creepy bunker doors",
  "environment": "*",
  "entrypoints": {
   "main": [
    "com.example.bunker.BunkerMod"
+  ],
+  "client": [
+   "com.example.bunker.BunkerClient"
   ]
  },
  "depends": {

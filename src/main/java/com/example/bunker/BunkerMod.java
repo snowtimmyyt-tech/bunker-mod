@@ -1,15 +1,16 @@
 package com.example.bunker;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -23,11 +24,32 @@ public class BunkerMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        Object hum = BunkerSounds.HUM;   // loads and registers the sounds
         lamp("flickering_lamp", false);
         lamp("broken_lamp", true);
 
         blood("bloody_handprint");
         blood("blood_splatter");
+
+        prop("meat_hook", PropBlock.Kind.HOOK, false, 6, 2, 6, 12, 16, 10);
+        prop("rusty_cage", PropBlock.Kind.PROP, true, 0, 0, 0, 16, 16, 16);
+        prop("bone_pile", PropBlock.Kind.PROP, false, 1, 0, 2, 15, 6, 15);
+        prop("warning_dont_open", PropBlock.Kind.PROP, false, 0, 0, 15, 16, 16, 16);
+        prop("warning_hears_you", PropBlock.Kind.PROP, false, 0, 0, 15, 16, 16, 16);
+        prop("tally_marks", PropBlock.Kind.PROP, false, 0, 0, 15, 16, 16, 16);
+        prop("drag_marks", PropBlock.Kind.PROP, false, 0, 0, 0, 16, 1, 16);
+        prop("watching_eyes", PropBlock.Kind.EYES, false, 0, 0, 15, 16, 16, 16);
+        prop("broken_radio", PropBlock.Kind.RADIO, true, 2, 0, 5, 14, 9, 11);
+        prop("dripping_pipe", PropBlock.Kind.PIPE, false, 0, 9, 6, 16, 15, 10);
+        prop("steam_vent", PropBlock.Kind.VENT, true, 0, 0, 0, 16, 2, 16);
+        prop("alarm_light", PropBlock.Kind.ALARM, false, 4, 0, 4, 12, 8, 12);
+        prop("whispering_grate", PropBlock.Kind.GRATE, true, 0, 0, 14, 16, 16, 16);
+        prop("rusty_locker", PropBlock.Kind.LOCKER, true, 1, 0, 3, 15, 16, 15);
+        prop("old_telephone", PropBlock.Kind.PHONE, true, 2, 0, 4, 14, 7, 12);
+
+        Block steady = block("steady_lamp", SteadyLampBlock::new, BlockBehaviour.Properties.of()
+                .strength(0.5F).sound(SoundType.GLASS).lightLevel(state -> 15));
+        item("steady_lamp", p -> new BlockItem(steady, p), new Item.Properties().useBlockDescriptionPrefix());
 
         for (int size = 2; size <= 8; size++) {
             String name = "bunker_door_" + size + "x" + size;
@@ -37,8 +59,18 @@ public class BunkerMod implements ModInitializer {
             item(name, p -> new BunkerDoorItem(door, s, p), new Item.Properties());
         }
 
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)
-                .register(output -> ITEMS.forEach(output::accept));
+        Item icon = BuiltInRegistries.ITEM.getValue(id("bunker_door_3x3"));
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker"), FabricCreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.bunker"))
+                .icon(() -> new ItemStack(icon))
+                .displayItems((params, output) -> ITEMS.forEach(output::accept))
+                .build());
+    }
+
+    private static void prop(String name, PropBlock.Kind kind, boolean solid, double... box) {
+        Block prop = block(name, p -> new PropBlock(kind, box, solid, p), BlockBehaviour.Properties.of()
+                .strength(0.5F).sound(SoundType.METAL).noOcclusion().randomTicks());
+        item(name, p -> new BlockItem(prop, p), new Item.Properties().useBlockDescriptionPrefix());
     }
 
     private static void lamp(String name, boolean broken) {

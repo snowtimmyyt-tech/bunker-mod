@@ -1,0 +1,138 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "phone": "bunker:block/phone",
+  "phone_dial": "bunker:block/phone_dial",
+  "particle": "bunker:block/phone"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    4
+   ],
+   "to": [
+    13,
+    4,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#phone"
+    },
+    "south": {
+     "texture": "#phone"
+    },
+    "east": {
+     "texture": "#phone"
+    },
+    "west": {
+     "texture": "#phone"
+    },
+    "up": {
+     "texture": "#phone_dial"
+    },
+    "down": {
+     "texture": "#phone"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    5,
+    7
+   ],
+   "to": [
+    14,
+    7,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#phone"
+    },
+    "south": {
+     "texture": "#phone"
+    },
+    "east": {
+     "texture": "#phone"
+    },
+    "west": {
+     "texture": "#phone"
+    },
+    "up": {
+     "texture": "#phone"
+    },
+    "down": {
+     "texture": "#phone"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    4,
+    7
+   ],
+   "to": [
+    5,
+    5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#phone"
+    },
+    "south": {
+     "texture": "#phone"
+    },
+    "east": {
+     "texture": "#phone"
+    },
+    "west": {
+     "texture": "#phone"
+    },
+    "up": {
+     "texture": "#phone"
+    },
+    "down": {
+     "texture": "#phone"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    4,
+    7
+   ],
+   "to": [
+    13,
+    5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#phone"
+    },
+    "south": {
+     "texture": "#phone"
+    },
+    "east": {
+     "texture": "#phone"
+    },
+    "west": {
+     "texture": "#phone"
+    },
+    "up": {
+     "texture": "#phone"
+    },
+    "down": {
+     "texture": "#phone"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "hum": {
+  "subtitle": "subtitles.bunker.hum",
+  "sounds": [
+   "bunker:hum"
+  ]
+ },
+ "static": {
+  "subtitle": "subtitles.bunker.static",
+  "sounds": [
+   "bunker:static"
+  ]
+ },
+ "whisper": {
+  "subtitle": "subtitles.bunker.whisper",
+  "sounds": [
+   "bunker:whisper"
+  ]
+ },
+ "ring": {
+  "subtitle": "subtitles.bunker.ring",
+  "sounds": [
+   "bunker:ring"
+  ]
+ },
+ "siren": {
+  "subtitle": "subtitles.bunker.siren",
+  "sounds": [
+   "bunker:siren"
+  ]
+ }
+}
