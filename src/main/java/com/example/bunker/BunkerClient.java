@@ -30,7 +30,7 @@ public class BunkerClient implements ClientModInitializer {
             if (world.isClientSide() && world.getBlockState(hit.getBlockPos()).getBlock() instanceof TvBlock
                     && world.getBlockState(hit.getBlockPos()).getValue(TvBlock.ON)
                     && world.getBlockEntity(hit.getBlockPos()) instanceof TvBlockEntity tv) {
-                Minecraft.getInstance().setScreen(new TvScreen(hit.getBlockPos(), tv.mediaType(), tv.url()));
+                Minecraft.getInstance().gui.setScreen(new TvScreen(hit.getBlockPos(), tv.mediaType(), tv.url()));
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.PASS;

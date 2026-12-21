@@ -1,7 +1,7 @@
 package com.example.bunker;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 
 /** Neon-lit control deck for the Old TV. */
 public final class TvScreen extends Screen {
-    private final BlockPos tvPos;
     private final String selectedType;
     private final String selectedUrl;
     private EditBox youtube;
@@ -21,7 +20,6 @@ public final class TvScreen extends Screen {
 
     public TvScreen(BlockPos pos, String type, String url) {
         super(Component.literal("OLD TV // SIGNAL CONTROL"));
-        tvPos = pos;
         selectedType = type;
         selectedUrl = url;
     }
@@ -75,7 +73,7 @@ public final class TvScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, width, height, 0xB9000710);
         int x = panelX;
         int y = panelY;
@@ -83,13 +81,13 @@ public final class TvScreen extends Screen {
         graphics.fill(x, y, x + 342, y + 222, 0xFF101A27);
         graphics.fill(x + 1, y + 1, x + 341, y + 42, 0xFF18283A);
         graphics.fill(x + 14, y + 48, x + 328, y + 49, 0xFF31536A);
-        graphics.drawString(font, "BUNKER BROADCAST SYSTEM", x + 18, y + 13, 0xFF69F5E5, false);
-        graphics.drawString(font, "CRT-01  //  SOURCE ROUTER", x + 18, y + 28, 0xFF91A8BC, false);
-        graphics.drawString(font, "YOUTUBE SIGNAL", x + 18, y + 55, 0xFFE8F4FF, false);
-        graphics.drawString(font, "TWITCH SIGNAL", x + 18, y + 94, 0xFFE8F4FF, false);
-        graphics.drawString(font, "PICTURE FEED", x + 18, y + 133, 0xFFE8F4FF, false);
-        graphics.drawString(font, "ENTER A DIRECT LINK  //  HTTPS PREFERRED", x + 18, y + 171, 0xFF7D93A8, false);
-        super.render(graphics, mouseX, mouseY, partialTick);
+        graphics.text(font, "BUNKER BROADCAST SYSTEM", x + 18, y + 13, 0xFF69F5E5, false);
+        graphics.text(font, "CRT-01  //  SOURCE ROUTER", x + 18, y + 28, 0xFF91A8BC, false);
+        graphics.text(font, "YOUTUBE SIGNAL", x + 18, y + 55, 0xFFE8F4FF, false);
+        graphics.text(font, "TWITCH SIGNAL", x + 18, y + 94, 0xFFE8F4FF, false);
+        graphics.text(font, "PICTURE FEED", x + 18, y + 133, 0xFFE8F4FF, false);
+        graphics.text(font, "ENTER A DIRECT LINK  //  HTTPS PREFERRED", x + 18, y + 171, 0xFF7D93A8, false);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
