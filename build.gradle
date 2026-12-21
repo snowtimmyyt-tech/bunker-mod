@@ -17,3 +17,6 @@ java {
 // WaterMedia is only needed to compile the Old TV; players install it themselves
 repositories { maven { url = 'https://api.modrinth.com/maven' } }
 dependencies { compileOnly "maven.modrinth:watermedia:3.0.3" }
+repositories { maven { url = 'https://api.modrinth.com/maven' } }
+dependencies { compileOnly "maven.modrinth:watermedia:3.0.4" }
+tasks.register('cp') { doLast { println 'CP=' + sourceSets.main.compileClasspath.asPath } }
