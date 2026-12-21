@@ -2,6 +2,7 @@ package com.example.bunker;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.ArrayList;
@@ -23,6 +25,7 @@ import java.util.function.Function;
 
 public class BunkerMod implements ModInitializer {
     private static final List<Item> ITEMS = new ArrayList<>();
+    public static BlockEntityType<TvBlockEntity> tvEntity;
 
     @Override
     public void onInitialize() {
@@ -89,6 +92,13 @@ public class BunkerMod implements ModInitializer {
         glowProp("melted_candles", PropBlock.Kind.CANDLES, false, 9, 2, 0, 3, 11, 11, 14);
         glowProp("restraint_chair", PropBlock.Kind.PROP, true, 0, 3, 0, 3, 13, 16, 13);
         glowProp("fuse_box", PropBlock.Kind.FUSE, false, 0, 3, 3, 13, 13, 14, 16);
+
+        Block tv = block("old_tv", TvBlock::new, BlockBehaviour.Properties.of()
+                .strength(1.5F).sound(SoundType.WOOD).noOcclusion().lightLevel(state -> state.getValue(TvBlock.ON) ? 7 : 0));
+        item("old_tv", p -> new BlockItem(tv, p), new Item.Properties().useBlockDescriptionPrefix());
+        tvEntity = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("old_tv"),
+                FabricBlockEntityTypeBuilder.create(TvBlockEntity::new, tv).build());
+        TvCommand.register();
 
         Item horrorIcon = ITEMS.get(firstHorror);
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker_horrors"), FabricCreativeModeTab.builder()

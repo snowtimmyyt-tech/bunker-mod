@@ -1,7 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
-version = '1.6.0'
+version = '1.7.0'
 group = 'com.example.bunker'
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
@@ -13,3 +13,7 @@ java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
+
+// WaterMedia is only needed to compile the Old TV; players install it themselves
+repositories { maven { url = 'https://api.modrinth.com/maven' } }
+dependencies { compileOnly "maven.modrinth:watermedia:3.0.3" }

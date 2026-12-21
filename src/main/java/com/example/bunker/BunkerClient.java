@@ -2,6 +2,7 @@ package com.example.bunker;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.core.BlockPos;
 
 import java.util.ArrayList;
@@ -17,6 +18,9 @@ public class BunkerClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        BlockEntityRenderers.register(BunkerMod.tvEntity, context -> new TvRenderer());
+        ClientTickEvents.END_CLIENT_TICK.register(TvScreens::tick);
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.level != lastLevel) {
                 hums.values().forEach(HumSound::silence);
