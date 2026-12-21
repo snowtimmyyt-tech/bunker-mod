@@ -1,26 +1,30 @@
 {
- "schemaVersion": 1,
- "id": "bunker",
- "version": "1.8.0",
- "name": "Bunker Mod",
- "description": "A horror bunker packed with unsettling props, flickering lights, and a fully interactive CRT television",
- "environment": "*",
- "entrypoints": {
-  "main": [
-   "com.example.bunker.BunkerMod"
-  ],
-  "client": [
-   "com.example.bunker.BunkerClient"
-  ]
- },
- "depends": {
-  "fabricloader": ">=0.20.1",
-  "minecraft": "~26.3",
-  "java": ">=25",
-  "fabric-api": "*"
- },
- "suggests": {
-  "watermedia": "*",
-  "watermedia_binaries": "*"
- }
+  "schemaVersion": 1,
+  "id": "bunker",
+  "version": "1.8.0",
+  "name": "Bunker Mod",
+  "description": "A horror bunker packed with unsettling props, flickering lights, and a fully interactive CRT television",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.bunker.BunkerMod"
+    ],
+    "client": [
+      "com.example.bunker.BunkerClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "watermedia": "*",
+    "watermedia_binaries": "*"
+  },
+  "recommends": {
+    "watermedia": ">=3.0.4",
+    "watermedia_binaries": ">=3.0.4"
+  }
 }
