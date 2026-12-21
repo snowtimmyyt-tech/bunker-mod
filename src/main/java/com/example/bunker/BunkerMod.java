@@ -78,21 +78,39 @@ public class BunkerMod implements ModInitializer {
             item(name, p -> new BunkerDoorItem(door, s, p), new Item.Properties());
         }
 
-        // Bunker utility kit: 15 new hand tools/items for the facility.
-        for (String tool : new String[] {"maintenance_wrench","pipe_cutter","bolt_cutter","crowbar","screwdriver","wire_spool","fuse_puller","geiger_counter","signal_tester","flashlight","heavy_flashlight","emergency_radio","access_card","master_key","vhs_repair_kit"}) {
+        // Bunker utility kit: 15 hand tools
+        for (String tool : new String[] {"maintenance_wrench","pipe_cutter","bolt_cutter","crowbar","screwdriver","wire_spool","fuse_puller","geiger_counter","signal_tester","flashlight","heavy_flashlight","emergency_radio","access_card","master_key","multitool"}) {
             item(tool, Item::new, new Item.Properties().stacksTo(1));
         }
 
-        // 25 new facility blocks; several are luminous or tick-animated via vanilla light behavior.
-        String[] newBlocks = {"reinforced_bunker_wall","hazard_stripe_block","warning_panel","red_alarm_block","green_status_block","blue_status_block","amber_status_block","rusted_steel","reinforced_floor","grated_floor","ventilation_grate","cable_tray","server_rack","power_generator","coolant_tank","radioactive_barrel","biohazard_crate","security_camera","emergency_button","emergency_shower","decontamination_tile","flicker_panel","signal_relay","vhs_storage_crate","blast_door_frame"};
-        for (int i = 0; i < newBlocks.length; i++) {
-            String name = newBlocks[i];
-            final int glow = (i == 3 || i == 4 || i == 5 || i == 6 || i == 19) ? 8 : 0;
-            Block made = block(name, Block::new, BlockBehaviour.Properties.of()
-                    .strength(2.5F).sound(SoundType.METAL)
-                    .lightLevel(state -> glow));
-            item(name, p -> new BlockItem(made, p), new Item.Properties().useBlockDescriptionPrefix());
-        }
+        // 25 facility blocks. Many glow, animate their texture, or throw particles.
+        facility("reinforced_bunker_wall", 0, EffectBlock.Kind.NONE);
+        facility("hazard_stripe_block", 0, EffectBlock.Kind.NONE);
+        facility("warning_panel", 4, EffectBlock.Kind.NONE);
+        facility("red_alarm_block", 10, EffectBlock.Kind.ALARM);
+        facility("green_status_block", 8, EffectBlock.Kind.NONE);
+        facility("blue_status_block", 8, EffectBlock.Kind.NONE);
+        facility("amber_status_block", 8, EffectBlock.Kind.NONE);
+        facility("rusted_steel", 0, EffectBlock.Kind.NONE);
+        facility("reinforced_floor", 0, EffectBlock.Kind.NONE);
+        facility("grated_floor", 0, EffectBlock.Kind.NONE);
+        facility("ventilation_grate", 0, EffectBlock.Kind.VENT);
+        facility("cable_tray", 0, EffectBlock.Kind.NONE);
+        facility("server_rack", 6, EffectBlock.Kind.NONE);
+        facility("power_generator", 7, EffectBlock.Kind.GENERATOR);
+        facility("coolant_tank", 0, EffectBlock.Kind.COOLANT);
+        facility("radioactive_barrel", 9, EffectBlock.Kind.BARREL);
+        facility("biohazard_crate", 0, EffectBlock.Kind.NONE);
+        facility("security_camera", 3, EffectBlock.Kind.NONE);
+        facility("emergency_button", 5, EffectBlock.Kind.NONE);
+        facility("emergency_shower", 0, EffectBlock.Kind.SHOWER);
+        facility("decontamination_tile", 3, EffectBlock.Kind.NONE);
+        Block flickerPanel = block("flicker_panel", p -> new FlickerLampBlock(false, p), BlockBehaviour.Properties.of()
+                .strength(0.5F).sound(SoundType.GLASS).lightLevel(state -> state.getValue(FlickerLampBlock.LIT) ? 12 : 0));
+        item("flicker_panel", p -> new BlockItem(flickerPanel, p), new Item.Properties().useBlockDescriptionPrefix());
+        facility("signal_relay", 6, EffectBlock.Kind.RELAY);
+        facility("archive_crate", 0, EffectBlock.Kind.NONE);
+        facility("blast_door_frame", 0, EffectBlock.Kind.NONE);
 
         int firstHorror = ITEMS.size();
         for (int height = 2; height <= 5; height++) {
@@ -132,6 +150,12 @@ public class BunkerMod implements ModInitializer {
                 .icon(() -> new ItemStack(icon))
                 .displayItems((params, output) -> ITEMS.subList(0, firstHorror).forEach(output::accept))
                 .build());
+    }
+
+    private static void facility(String name, int light, EffectBlock.Kind kind) {
+        Block made = block(name, p -> new EffectBlock(kind, p), BlockBehaviour.Properties.of()
+                .strength(2.5F).sound(SoundType.METAL).lightLevel(state -> light));
+        item(name, p -> new BlockItem(made, p), new Item.Properties().useBlockDescriptionPrefix());
     }
 
     private static Block registerTelevision(String name, boolean modern, int style) {

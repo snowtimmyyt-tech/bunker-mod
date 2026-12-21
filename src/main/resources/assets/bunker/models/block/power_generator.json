@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "bunker:block/power_generator",
+  "end": "bunker:block/power_generator_top"
+ }
+}

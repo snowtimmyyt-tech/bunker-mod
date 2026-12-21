@@ -43,6 +43,8 @@ public final class TvScreens {
         volatile String mediaType = "youtube";
         volatile int[] stillImage;
         volatile String loadedImageUrl = "";
+        volatile boolean imageFailed;
+        String problem = "";
         TvVideo video;
         int ticks;
 
@@ -102,15 +104,17 @@ public final class TvScreens {
                 screen.mediaType = tv.mediaType();
                 screen.stillImage = null;
                 screen.loadedImageUrl = "";
-                if (!screen.url.isEmpty() && screen.mediaType.equals("picture")) {
-                    loadPicture(screen, screen.url);
-                } else if (HAS_WATERMEDIA && !screen.url.isEmpty()) {
-                    try {
-                        screen.video = new TvVideo(normalizeMediaUrl(screen.url));
-                    } catch (RuntimeException invalidUrl) {
-                        screen.stopVideo(); // Invalid URLs leave static on screen; never crash the client tick.
-                    }
+                screen.imageFailed = false;
+                screen.problem = "";
+                if (!screen.url.isEmpty()) {
+                    if (screen.mediaType.equals("picture")) loadPicture(screen, screen.url);
+                    else if (!HAS_WATERMEDIA) screen.problem = "NEED WATERMEDIA";
+                    else startVideo(screen);
                 }
+            }
+            // pictures the plain loader cannot read (webp, gif, odd hosts) are handed to WaterMedia
+            if (screen.imageFailed && screen.video == null && screen.problem.isEmpty() && !screen.url.isEmpty()) {
+                if (HAS_WATERMEDIA) startVideo(screen); else screen.problem = "BAD IMAGE";
             }
             if (screen.video != null) screen.video.tick((int) Math.max(0, 100 - distance * 7));
             boolean picture = draw(screen);
@@ -119,6 +123,15 @@ public final class TvScreens {
                         BunkerSounds.STATIC, SoundSource.BLOCKS, 0.35F, 1.0F, false);
             }
             screen.ticks++;
+        }
+    }
+
+    private static void startVideo(Screen screen) {
+        try {
+            screen.video = new TvVideo(normalizeMediaUrl(screen.url));
+        } catch (RuntimeException invalidUrl) {
+            screen.stopVideo();
+            screen.problem = "BAD LINK";   // never crash the client tick over a typo
         }
     }
 
@@ -142,7 +155,7 @@ public final class TvScreens {
                 if (id.isBlank()) throw new IllegalArgumentException("Missing YouTube video ID");
                 return "https://www.youtube.com/watch?v=" + id;
             }
-            if (path.equals("/watch") && uri.getRawQuery() != null && java.util.Arrays.stream(uri.getRawQuery().split("&")).anyMatch(q -> q.startsWith("v="))) return "https://www.youtube.com/watch?" + uri.getRawQuery();
+            if (path.equals("/watch") && uri.getRawQuery() != null && java.util.Arrays.stream(uri.getRawQuery().split("&")).anyMatch(q -> q.startsWith("v="))) return "https://www.youtube.com/watch?" + java.util.Arrays.stream(uri.getRawQuery().split("&")).filter(q -> q.startsWith("v=")).findFirst().orElse("");
         }
         return uri.toASCIIString();
     }
@@ -157,13 +170,18 @@ public final class TvScreens {
                 connection.setRequestProperty("User-Agent", "BunkerMod-OldTV/1.8");
                 try (InputStream stream = connection.getInputStream()) {
                     BufferedImage source = ImageIO.read(stream);
-                    if (source == null || source.getWidth() > 8192 || source.getHeight() > 8192) return;
+                    if (source == null || source.getWidth() > 8192 || source.getHeight() > 8192) {
+                        screen.imageFailed = true;
+                        return;
+                    }
                     int[] pixels = new int[WIDTH * HEIGHT];
-                    for (int y = 0; y < HEIGHT; y++) {
-                        int sy = y * source.getHeight() / HEIGHT;
-                        for (int x = 0; x < WIDTH; x++) {
-                            int sx = x * source.getWidth() / WIDTH;
-                            pixels[y * WIDTH + x] = source.getRGB(sx, sy);
+                    java.util.Arrays.fill(pixels, 0xFF000000);
+                    double fit = Math.min((double) WIDTH / source.getWidth(), (double) HEIGHT / source.getHeight());
+                    int dw = Math.max(1, (int) (source.getWidth() * fit)), dh = Math.max(1, (int) (source.getHeight() * fit));
+                    int ox = (WIDTH - dw) / 2, oy = (HEIGHT - dh) / 2;
+                    for (int y = 0; y < dh; y++) {
+                        for (int x = 0; x < dw; x++) {
+                            pixels[(oy + y) * WIDTH + ox + x] = source.getRGB(x * source.getWidth() / dw, y * source.getHeight() / dh) | 0xFF000000;
                         }
                     }
                     if (url.equals(screen.url) && screen.mediaType.equals("picture")) {
@@ -172,7 +190,7 @@ public final class TvScreens {
                     }
                 }
             } catch (Exception ignored) {
-                // A bad or unreachable image URL leaves the TV showing live static.
+                screen.imageFailed = true;   // WaterMedia gets the next try, otherwise the TV says BAD IMAGE
             } finally {
                 if (connection != null) connection.disconnect();
             }
@@ -211,8 +229,45 @@ public final class TvScreens {
                         | clamp(g * brightness) << 8 | clamp(b * brightness));
             }
         }
+        if (!picture && !screen.url.isEmpty()) {
+            String text = screen.problem;
+            if (text.isEmpty()) text = screen.video != null ? screen.video.status() : "LOADING";
+            if (!text.isEmpty()) drawText(image, text);
+        }
         screen.texture.upload();
         return picture;
+    }
+
+    private static final String GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ";
+    private static final String[] BITS = {
+        "010101111101101", "110101110101110", "011100100100011", "110101101101110", "111100110100111", "111100110100100",
+        "011100101101011", "101101111101101", "111010010010111", "001001001101010", "101101110101101", "100100100100111",
+        "101111111101101", "110101101101101", "010101101101010", "110101110100100", "010101101111011", "110101110101101",
+        "011100010001110", "111010010010010", "101101101101111", "101101101101010", "101111111111101", "101101010101101",
+        "101101010010010", "111001010100111", "111101101101111", "010110010010111", "110001010100111", "110001010001110",
+        "101101111001001", "111100110001110", "011100111101111", "111001010010010", "111101111101111", "111101111001110",
+        "000000000000000"};
+
+    /** Writes a short message in a tiny pixel font in the middle of the picture. */
+    private static void drawText(NativeImage image, String text) {
+        int scale = 2, width = (text.length() * 4 - 1) * scale;
+        int x0 = (WIDTH - width) / 2, y0 = (HEIGHT - 5 * scale) / 2;
+        for (int pass = 0; pass < 2; pass++) {
+            int colour = pass == 0 ? 0xFF000000 : 0xFFEAEADC;
+            for (int c = 0; c < text.length(); c++) {
+                int g = GLYPHS.indexOf(text.charAt(c));
+                if (g < 0) continue;
+                for (int k = 0; k < 15; k++) {
+                    if (BITS[g].charAt(k) != '1') continue;
+                    for (int dy = 0; dy < scale; dy++) {
+                        for (int dx = 0; dx < scale; dx++) {
+                            int px = x0 + (c * 4 + k % 3) * scale + dx + (1 - pass), py = y0 + (k / 3) * scale + dy + (1 - pass);
+                            if (px >= 0 && px < WIDTH && py >= 0 && py < HEIGHT) image.setPixel(px, py, colour);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private static int clamp(double value) {

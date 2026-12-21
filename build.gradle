@@ -1,7 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
-version = '1.8.0'
+version = '1.9.0'
 group = 'com.example.bunker'
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
@@ -17,72 +17,3 @@ java {
 // WaterMedia is only needed to compile the Old TV; players install it themselves
 repositories { maven { url = 'https://api.modrinth.com/maven' } }
 dependencies { compileOnly "maven.modrinth:watermedia:3.0.4" }
-
-
-def generatedBunkerResources = layout.buildDirectory.dir('generated/bunkerResources')
-sourceSets.main.resources.srcDir(generatedBunkerResources)
-
-tasks.register('generateBunkerAssets') {
-    outputs.dir(generatedBunkerResources)
-    doLast {
-        def root = generatedBunkerResources.get().asFile
-        def writeJson = { String path, Object value ->
-            def file = new File(root, path)
-            file.parentFile.mkdirs()
-            file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(value))
-        }
-        def lang = [:]
-        def existingLangFile = new File(projectDir, 'src/main/resources/assets/bunker/lang/en_us.json')
-        if (existingLangFile.exists()) lang.putAll(new groovy.json.JsonSlurper().parse(existingLangFile))
-        def tvNames = []
-        (1..25).each { i ->
-            [['vintage_tv_', false], ['modern_tv_', true]].each { pair ->
-                def name = pair[0] + String.format('%02d', i)
-                tvNames << name
-                def variants = [:]
-                [['north',0],['east',90],['south',180],['west',270]].each { facing ->
-                    ['true','false'].each { on ->
-                        def model = [model:"bunker:block/${name}"]
-                        if (facing[1] != 0) model.y = facing[1]
-                        variants["facing=${facing[0]},on=${on}"] = model
-                    }
-                }
-                writeJson("assets/bunker/blockstates/${name}.json", [variants:variants])
-                writeJson("assets/bunker/models/block/${name}.json", [
-                    parent:"bunker:block/old_tv",
-                    textures: pair[1] ? [tv_case:"bunker:block/tv_metal",tv_front:"bunker:block/tv_front",tv_metal:"bunker:block/tv_metal"] :
-                        [tv_case:"bunker:block/tv_case",tv_front:"bunker:block/tv_front",tv_metal:"bunker:block/tv_metal"],
-                    elements:[
-                        [from:[3,0,1.55],to:[13,2.6,2.1],faces:[north:[texture:"#tv_metal"],south:[texture:"#tv_case"],east:[texture:"#tv_metal"],west:[texture:"#tv_metal"],up:[texture:"#tv_metal"],down:[texture:"#tv_case"]]],
-                        [from:[6,1.25,1.45],to:[10,1.65,1.52],faces:[north:[texture:"#tv_front"],south:[texture:"#tv_metal"],east:[texture:"#tv_metal"],west:[texture:"#tv_metal"],up:[texture:"#tv_metal"],down:[texture:"#tv_metal"]]]
-                    ]
-                ])
-                writeJson("assets/bunker/items/${name}.json", [model:[type:"minecraft:model",model:"bunker:block/${name}"]])
-                writeJson("data/bunker/loot_table/blocks/${name}.json", [type:"minecraft:block",pools:[[rolls:1,entries:[[type:"minecraft:item",name:"bunker:${name}"]]]]])
-                lang["block.bunker.${name}"] = "${pair[1] ? 'Modern' : 'Vintage'} VHS Television ${i}"
-                lang["item.bunker.${name}"] = lang["block.bunker.${name}"]
-            }
-        }
-        def blockNames = ['reinforced_bunker_wall','hazard_stripe_block','warning_panel','red_alarm_block','green_status_block','blue_status_block','amber_status_block','rusted_steel','reinforced_floor','grated_floor','ventilation_grate','cable_tray','server_rack','power_generator','coolant_tank','radioactive_barrel','biohazard_crate','security_camera','emergency_button','emergency_shower','decontamination_tile','flicker_panel','signal_relay','vhs_storage_crate','blast_door_frame']
-        blockNames.each { name ->
-            def texture = ['red_alarm_block','green_status_block','blue_status_block','amber_status_block','emergency_button'].contains(name) ? 'bunker:block/tv_metal' : 'bunker:block/rust'
-            writeJson("assets/bunker/blockstates/${name}.json", [variants:['':[model:"bunker:block/${name}"]]])
-            writeJson("assets/bunker/models/block/${name}.json", [parent:"minecraft:block/cube_all",textures:[all:texture]])
-            writeJson("assets/bunker/items/${name}.json", [model:[type:"minecraft:model",model:"bunker:block/${name}"]])
-            writeJson("data/bunker/loot_table/blocks/${name}.json", [type:"minecraft:block",pools:[[rolls:1,entries:[[type:"minecraft:item",name:"bunker:${name}"]]]]])
-            lang["block.bunker.${name}"] = name.split('_').collect { it.capitalize() }.join(' ')
-            lang["item.bunker.${name}"] = lang["block.bunker.${name}"]
-        }
-        def toolNames = ['maintenance_wrench','pipe_cutter','bolt_cutter','crowbar','screwdriver','wire_spool','fuse_puller','geiger_counter','signal_tester','flashlight','heavy_flashlight','emergency_radio','access_card','master_key','vhs_repair_kit']
-        def icons = ['iron_pickaxe','shears','iron_axe','iron_hoe','iron_sword','string','flint','compass','clock','torch','lantern','fishing_rod','tripwire_hook','tripwire_hook','redstone']
-        toolNames.eachWithIndex { name, i ->
-            writeJson("assets/bunker/models/item/${name}.json", [parent:"minecraft:item/generated",textures:[layer0:"minecraft:item/${icons[i]}"]])
-            writeJson("assets/bunker/items/${name}.json", [model:[type:"minecraft:model",model:"bunker:item/${name}"]])
-            lang["item.bunker.${name}"] = name.split('_').collect { it.capitalize() }.join(' ')
-        }
-        def mergedLang = new File(projectDir, 'src/main/resources/assets/bunker/lang/en_us.json')
-        mergedLang.parentFile.mkdirs()
-        mergedLang.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(lang))
-    }
-}
-tasks.named('processResources').configure { dependsOn tasks.named('generateBunkerAssets') }
