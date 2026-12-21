@@ -32,6 +32,8 @@ tasks.register('generateBunkerAssets') {
             file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(value))
         }
         def lang = [:]
+        def existingLangFile = new File(projectDir, 'src/main/resources/assets/bunker/lang/en_us.json')
+        if (existingLangFile.exists()) lang.putAll(new groovy.json.JsonSlurper().parse(existingLangFile))
         def tvNames = []
         (1..25).each { i ->
             [['vintage_tv_', false], ['modern_tv_', true]].each { pair ->
