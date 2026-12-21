@@ -6,6 +6,12 @@
   "bunker:bunker_door_5x5",
   "bunker:bunker_door_6x6",
   "bunker:bunker_door_7x7",
-  "bunker:bunker_door_8x8"
+  "bunker:bunker_door_8x8",
+  "bunker:bunker_concrete",
+  "bunker:cracked_concrete",
+  "bunker:bloody_concrete",
+  "bunker:rusty_floor",
+  "bunker:cell_bars",
+  "bunker:cell_door"
  ]
 }

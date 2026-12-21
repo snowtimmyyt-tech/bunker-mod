@@ -51,6 +51,13 @@ public class BunkerMod implements ModInitializer {
                 .strength(0.5F).sound(SoundType.GLASS).lightLevel(state -> 15));
         item("steady_lamp", p -> new BlockItem(steady, p), new Item.Properties().useBlockDescriptionPrefix());
 
+        for (String name : new String[] {"bunker_concrete", "cracked_concrete", "bloody_concrete", "rusty_floor"}) {
+            structure(name, Block::new, false);
+        }
+        structure("cell_bars", CellBlock::new, true);
+        structure("cell_door", CellBlock.Door::new, true);
+        item("bunker_builder", BunkerBuilderItem::new, new Item.Properties().stacksTo(1));
+
         for (int size = 2; size <= 8; size++) {
             String name = "bunker_door_" + size + "x" + size;
             Block door = block(name, BunkerDoorBlock::new, BlockBehaviour.Properties.of()
@@ -65,6 +72,12 @@ public class BunkerMod implements ModInitializer {
                 .icon(() -> new ItemStack(icon))
                 .displayItems((params, output) -> ITEMS.forEach(output::accept))
                 .build());
+    }
+
+    private static void structure(String name, Function<BlockBehaviour.Properties, Block> factory, boolean seeThrough) {
+        BlockBehaviour.Properties props = BlockBehaviour.Properties.of().strength(3.0F, 6.0F).sound(SoundType.STONE);
+        Block made = block(name, factory, seeThrough ? props.noOcclusion() : props);
+        item(name, p -> new BlockItem(made, p), new Item.Properties().useBlockDescriptionPrefix());
     }
 
     private static void prop(String name, PropBlock.Kind kind, boolean solid, double... box) {

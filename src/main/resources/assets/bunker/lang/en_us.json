@@ -38,5 +38,12 @@
  "subtitles.bunker.static": "Radio crackles",
  "subtitles.bunker.whisper": "Something whispers",
  "subtitles.bunker.ring": "Telephone rings",
- "subtitles.bunker.siren": "Alarm wails"
+ "subtitles.bunker.siren": "Alarm wails",
+ "block.bunker.bunker_concrete": "Bunker Concrete",
+ "block.bunker.cracked_concrete": "Cracked Concrete",
+ "block.bunker.bloody_concrete": "Bloody Concrete",
+ "block.bunker.rusty_floor": "Rusty Floor",
+ "block.bunker.cell_bars": "Cell Bars",
+ "block.bunker.cell_door": "Cell Door",
+ "item.bunker.bunker_builder": "Bunker Builder"
 }
