@@ -31,8 +31,11 @@ public class RadioBlock extends Block implements EntityBlock {
     public static final BooleanProperty ON = BooleanProperty.create("on");
     private static final VoxelShape SHAPE = Block.box(1, 0, 3, 15, 10, 13);
 
-    public RadioBlock(Properties props) {
+    public final boolean modern;
+
+    public RadioBlock(boolean modern, Properties props) {
         super(props);
+        this.modern = modern;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ON, false));
     }
 

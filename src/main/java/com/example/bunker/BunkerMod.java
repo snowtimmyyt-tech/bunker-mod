@@ -139,8 +139,12 @@ public class BunkerMod implements ModInitializer {
         TvCommand.register();
 
         List<Block> radioBlocks = new ArrayList<>();
-        for (String radioName : new String[]{"old_radio", "cathedral_radio", "boombox", "transistor_radio", "military_radio"}) {
-            Block radio = block(radioName, RadioBlock::new, BlockBehaviour.Properties.of()
+        List<String> radioNames = new ArrayList<>(List.of("old_radio", "cathedral_radio", "transistor_radio", "military_radio", "boombox"));
+        for (int i = 1; i <= 10; i++) radioNames.add(String.format("vintage_radio_%02d", i));
+        for (int i = 1; i <= 10; i++) radioNames.add(String.format("modern_radio_%02d", i));
+        for (String radioName : radioNames) {
+            boolean modernRadio = radioName.startsWith("modern_") || radioName.equals("boombox");
+            Block radio = block(radioName, p -> new RadioBlock(modernRadio, p), BlockBehaviour.Properties.of()
                     .strength(1.0F).sound(SoundType.WOOD).noOcclusion()
                     .lightLevel(state -> state.getValue(RadioBlock.ON) ? 3 : 0));
             item(radioName, p -> new BlockItem(radio, p), new Item.Properties().useBlockDescriptionPrefix());

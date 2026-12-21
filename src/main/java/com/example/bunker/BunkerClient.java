@@ -28,7 +28,7 @@ public class BunkerClient implements ClientModInitializer {
             if (world.isClientSide() && world.getBlockState(hit.getBlockPos()).getBlock() instanceof RadioBlock
                     && world.getBlockState(hit.getBlockPos()).getValue(RadioBlock.ON)
                     && world.getBlockEntity(hit.getBlockPos()) instanceof RadioBlockEntity radio) {
-                Minecraft.getInstance().gui.setScreen(new RadioScreen(hit.getBlockPos(), radio.url()));
+                Minecraft.getInstance().gui.setScreen(new RadioScreen(hit.getBlockPos(), radio.url(), ((RadioBlock) world.getBlockState(hit.getBlockPos()).getBlock()).modern));
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.PASS;
@@ -40,7 +40,8 @@ public class BunkerClient implements ClientModInitializer {
             if (world.isClientSide() && world.getBlockState(hit.getBlockPos()).getBlock() instanceof TvBlock
                     && world.getBlockState(hit.getBlockPos()).getValue(TvBlock.ON)
                     && world.getBlockEntity(hit.getBlockPos()) instanceof TvBlockEntity tv) {
-                Minecraft.getInstance().gui.setScreen(new TvScreen(hit.getBlockPos(), tv.mediaType(), tv.url()));
+                Minecraft.getInstance().gui.setScreen(new TvScreen(hit.getBlockPos(), tv.mediaType(), tv.url(),
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(world.getBlockState(hit.getBlockPos()).getBlock()).getPath().startsWith("modern_")));
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.PASS;
