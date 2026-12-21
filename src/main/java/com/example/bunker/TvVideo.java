@@ -78,6 +78,14 @@ public class TvVideo {
         return 0xFF000000 | r << 16 | g << 8 | b;
     }
 
+    public String debug() {
+        String text = "mrl=" + mrl.status() + " sources=" + (mrl.status().loaded() ? mrl.sourceCount() : -1) + " mrlError=" + mrl.exception();
+        if (player != null) text += " player=" + player.getClass().getSimpleName() + " status=" + player.status() + " error=" + player.exception();
+        if (screen != null) text += " format=" + screen.format() + " bits=" + screen.bits() + " size=" + screen.width() + "x" + screen.height()
+                + " uploads=" + screen.uploadCount() + " buffer=" + (screen.lastUpload() == null ? null : screen.lastUpload().limit());
+        return text;
+    }
+
     public void release() {
         if (player != null) {
             player.release();

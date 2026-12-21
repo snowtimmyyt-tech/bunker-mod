@@ -86,3 +86,9 @@ tasks.register('generateBunkerAssets') {
     }
 }
 tasks.named('processResources').configure { dependsOn tasks.named('generateBunkerAssets') }
+
+repositories { maven { url = 'https://api.modrinth.com/maven' } }
+dependencies {
+    runtimeOnly "maven.modrinth:watermedia:3.0.4"
+    runtimeOnly "maven.modrinth:watermedia-binaries:3.0.4"
+}

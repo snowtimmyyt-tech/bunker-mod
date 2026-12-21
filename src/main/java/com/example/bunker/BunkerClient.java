@@ -21,6 +21,7 @@ public class BunkerClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        TvSelfTest.register();
         BlockEntityRenderers.register(BunkerMod.tvEntity, context -> new TvRenderer());
         ClientTickEvents.END_CLIENT_TICK.register(TvScreens::tick);
 
