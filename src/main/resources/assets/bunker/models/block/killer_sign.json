@@ -1,0 +1,31 @@
+{
+ "textures": {
+  "t": "bunker:block/killer_sign",
+  "particle": "bunker:block/killer_sign"
+ },
+ "elements": [
+  {
+   "from": [
+    -8,
+    0,
+    15
+   ],
+   "to": [
+    24,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ]
+    }
+   }
+  }
+ ]
+}

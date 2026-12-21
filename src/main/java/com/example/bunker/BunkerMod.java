@@ -11,6 +11,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -58,6 +60,13 @@ public class BunkerMod implements ModInitializer {
         structure("cell_door", CellBlock.Door::new, true);
         item("bunker_builder", BunkerBuilderItem::new, new Item.Properties().stacksTo(1));
 
+        item("killer_knife", KillerKnifeItem::new, new Item.Properties().sword(ToolMaterial.NETHERITE, 25.0F, -1.6F));
+        armor("killer_mask", ArmorType.HELMET);
+        armor("killer_apron", ArmorType.CHESTPLATE);
+        armor("killer_pants", ArmorType.LEGGINGS);
+        armor("killer_boots", ArmorType.BOOTS);
+        prop("killer_sign", PropBlock.Kind.PROP, false, 0, 0, 15, 16, 16, 16);
+
         for (int size = 2; size <= 8; size++) {
             String name = "bunker_door_" + size + "x" + size;
             Block door = block(name, BunkerDoorBlock::new, BlockBehaviour.Properties.of()
@@ -78,6 +87,10 @@ public class BunkerMod implements ModInitializer {
         BlockBehaviour.Properties props = BlockBehaviour.Properties.of().strength(3.0F, 6.0F).sound(SoundType.STONE);
         Block made = block(name, factory, seeThrough ? props.noOcclusion() : props);
         item(name, p -> new BlockItem(made, p), new Item.Properties().useBlockDescriptionPrefix());
+    }
+
+    private static void armor(String name, ArmorType type) {
+        item(name, Item::new, new Item.Properties().humanoidArmor(KillerArmor.MATERIAL, type));
     }
 
     private static void prop(String name, PropBlock.Kind kind, boolean solid, double... box) {

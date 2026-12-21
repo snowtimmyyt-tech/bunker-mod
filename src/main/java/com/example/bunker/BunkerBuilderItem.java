@@ -127,6 +127,11 @@ public class BunkerBuilderItem extends Item {
                 }
             }
 
+            // warning above the entrance, outside
+            if (level.getBlockState(at(4, 4, -1)).isAir()) {
+                prop(4, 4, -1, "killer_sign", back);
+            }
+
             // ceiling lamps
             set(4, 5, 3, mod("flickering_lamp"));
             set(4, 5, 7, mod("broken_lamp"));

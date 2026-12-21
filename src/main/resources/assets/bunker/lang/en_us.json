@@ -45,5 +45,11 @@
  "block.bunker.rusty_floor": "Rusty Floor",
  "block.bunker.cell_bars": "Cell Bars",
  "block.bunker.cell_door": "Cell Door",
- "item.bunker.bunker_builder": "Bunker Builder"
+ "item.bunker.bunker_builder": "Bunker Builder",
+ "item.bunker.killer_knife": "Killer Knife",
+ "item.bunker.killer_mask": "Stitched Sack Mask",
+ "item.bunker.killer_apron": "Bloody Apron",
+ "item.bunker.killer_pants": "Killer Trousers",
+ "item.bunker.killer_boots": "Killer Boots",
+ "block.bunker.killer_sign": "Serial Killer Warning Sign"
 }

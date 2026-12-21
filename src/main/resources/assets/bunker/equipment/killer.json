@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "bunker:killer"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "bunker:killer"
+   }
+  ]
+ }
+}
