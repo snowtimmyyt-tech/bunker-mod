@@ -78,6 +78,22 @@ public class BunkerMod implements ModInitializer {
             item(name, p -> new BunkerDoorItem(door, s, p), new Item.Properties());
         }
 
+        // Bunker utility kit: 15 new hand tools/items for the facility.
+        for (String tool : new String[] {"maintenance_wrench","pipe_cutter","bolt_cutter","crowbar","screwdriver","wire_spool","fuse_puller","geiger_counter","signal_tester","flashlight","heavy_flashlight","emergency_radio","access_card","master_key","vhs_repair_kit"}) {
+            item(tool, Item::new, new Item.Properties().stacksTo(1));
+        }
+
+        // 25 new facility blocks; several are luminous or tick-animated via vanilla light behavior.
+        String[] newBlocks = {"reinforced_bunker_wall","hazard_stripe_block","warning_panel","red_alarm_block","green_status_block","blue_status_block","amber_status_block","rusted_steel","reinforced_floor","grated_floor","ventilation_grate","cable_tray","server_rack","power_generator","coolant_tank","radioactive_barrel","biohazard_crate","security_camera","emergency_button","emergency_shower","decontamination_tile","flicker_panel","signal_relay","vhs_storage_crate","blast_door_frame"};
+        for (int i = 0; i < newBlocks.length; i++) {
+            String name = newBlocks[i];
+            final int glow = (i == 3 || i == 4 || i == 5 || i == 6 || i == 19) ? 8 : 0;
+            Block made = block(name, Block::new, BlockBehaviour.Properties.of()
+                    .strength(2.5F).sound(SoundType.METAL)
+                    .lightLevel(state -> glow));
+            item(name, p -> new BlockItem(made, p), new Item.Properties().useBlockDescriptionPrefix());
+        }
+
         int firstHorror = ITEMS.size();
         for (int height = 2; height <= 5; height++) {
             String name = "creaky_door_" + height + "x1";
