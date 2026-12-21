@@ -26,10 +26,13 @@ public class BunkerMod implements ModInitializer {
         lamp("flickering_lamp", false);
         lamp("broken_lamp", true);
 
+        blood("bloody_handprint");
+        blood("blood_splatter");
+
         for (int size = 2; size <= 8; size++) {
             String name = "bunker_door_" + size + "x" + size;
             Block door = block(name, BunkerDoorBlock::new, BlockBehaviour.Properties.of()
-                    .strength(5.0F, 1200.0F).sound(SoundType.METAL).noOcclusion());
+                    .strength(5.0F, 1200.0F).sound(SoundType.METAL).noOcclusion().randomTicks());
             int s = size;
             item(name, p -> new BunkerDoorItem(door, s, p), new Item.Properties());
         }
@@ -43,6 +46,12 @@ public class BunkerMod implements ModInitializer {
                 .strength(0.5F).sound(SoundType.GLASS)
                 .lightLevel(state -> state.getValue(FlickerLampBlock.LIT) ? 15 : 0));
         item(name, p -> new BlockItem(lamp, p), new Item.Properties().useBlockDescriptionPrefix());
+    }
+
+    private static void blood(String name) {
+        Block stain = block(name, BloodBlock::new, BlockBehaviour.Properties.of()
+                .instabreak().noCollision().noOcclusion().sound(SoundType.SLIME_BLOCK));
+        item(name, p -> new BlockItem(stain, p), new Item.Properties().useBlockDescriptionPrefix());
     }
 
     private static Identifier id(String name) {

@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -60,6 +61,30 @@ public class BunkerDoorBlock extends Block {
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return state.getValue(OPEN) ? Shapes.empty() : getShape(state, level, pos, context);
+    }
+
+    /** Now and then, something knocks from the other side of a closed door. */
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!state.getValue(OPEN) && state.getValue(COL) == 0 && state.getValue(ROW) == 0) {
+            level.scheduleTick(pos, this, 1);
+        }
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        Player player = level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), 16, false);
+        if (player == null || state.getValue(OPEN)) return;
+
+        Direction facing = state.getValue(FACING);
+        double side = (player.getX() - pos.getX() - 0.5) * facing.getStepX()
+                + (player.getZ() - pos.getZ() - 0.5) * facing.getStepZ();
+        BlockPos behind = pos.relative(side >= 0 ? facing.getOpposite() : facing, 2);
+        level.playSound(null, behind, SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, SoundSource.BLOCKS,
+                0.5F + random.nextFloat() * 0.4F, 0.5F + random.nextFloat() * 0.2F);
+        if (random.nextInt(3) != 0) {
+            level.scheduleTick(pos, this, 6 + random.nextInt(20));
+        }
     }
 
     /** All positions of the 8x8 grid that really belong to the same door as this piece. */

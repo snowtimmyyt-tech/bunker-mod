@@ -14,5 +14,7 @@
  "block.bunker.bunker_door_7x7": "Bunker Door 7x7",
  "item.bunker.bunker_door_7x7": "Bunker Door 7x7",
  "block.bunker.bunker_door_8x8": "Bunker Door 8x8",
- "item.bunker.bunker_door_8x8": "Bunker Door 8x8"
+ "item.bunker.bunker_door_8x8": "Bunker Door 8x8",
+ "block.bunker.bloody_handprint": "Bloody Handprint",
+ "block.bunker.blood_splatter": "Blood Splatter"
 }
