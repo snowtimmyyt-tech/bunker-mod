@@ -49,7 +49,11 @@ tasks.register('generateBunkerAssets') {
                 writeJson("assets/bunker/models/block/${name}.json", [
                     parent:"bunker:block/old_tv",
                     textures: pair[1] ? [tv_case:"bunker:block/tv_metal",tv_front:"bunker:block/tv_front",tv_metal:"bunker:block/tv_metal"] :
-                        [tv_case:"bunker:block/tv_case",tv_front:"bunker:block/tv_front",tv_metal:"bunker:block/tv_metal"]
+                        [tv_case:"bunker:block/tv_case",tv_front:"bunker:block/tv_front",tv_metal:"bunker:block/tv_metal"],
+                    elements:[
+                        [from:[3,0,1.55],to:[13,2.6,2.1],faces:[north:[texture:"#tv_metal"],south:[texture:"#tv_case"],east:[texture:"#tv_metal"],west:[texture:"#tv_metal"],up:[texture:"#tv_metal"],down:[texture:"#tv_case"]]],
+                        [from:[6,1.25,1.45],to:[10,1.65,1.52],faces:[north:[texture:"#tv_front"],south:[texture:"#tv_metal"],east:[texture:"#tv_metal"],west:[texture:"#tv_metal"],up:[texture:"#tv_metal"],down:[texture:"#tv_metal"]]]
+                    ]
                 ])
                 writeJson("assets/bunker/items/${name}.json", [model:[type:"minecraft:model",model:"bunker:block/${name}"]])
                 writeJson("data/bunker/loot_table/blocks/${name}.json", [type:"minecraft:block",pools:[[rolls:1,entries:[[type:"minecraft:item",name:"bunker:${name}"]]]]])
