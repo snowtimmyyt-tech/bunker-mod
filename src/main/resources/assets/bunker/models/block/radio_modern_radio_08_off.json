@@ -1,0 +1,49 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "case": "bunker:block/radio_modern_radio_08_case",
+  "trim": "bunker:block/radio_trim",
+  "front": "bunker:block/radio_modern_radio_08_off",
+  "particle": "bunker:block/radio_modern_radio_08_case"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    6
+   ],
+   "to": [
+    15,
+    5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#front",
+     "uv": [
+      0,
+      0,
+      14,
+      5
+     ]
+    },
+    "south": {
+     "texture": "#case"
+    },
+    "east": {
+     "texture": "#case"
+    },
+    "west": {
+     "texture": "#case"
+    },
+    "up": {
+     "texture": "#case"
+    },
+    "down": {
+     "texture": "#case"
+    }
+   }
+  }
+ ]
+}

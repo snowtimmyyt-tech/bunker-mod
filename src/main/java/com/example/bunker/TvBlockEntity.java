@@ -12,12 +12,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** Remembers the link and sends it to players nearby. */
+/** Persists the selected TV source and synchronizes it to nearby clients. */
 public class TvBlockEntity extends BlockEntity {
+    private String mediaType = "youtube";
     private String url = "";
 
     public TvBlockEntity(BlockPos pos, BlockState state) {
         super(BunkerMod.tvEntity, pos, state);
+    }
+
+    public String mediaType() {
+        return mediaType;
     }
 
     public String url() {
@@ -25,6 +30,11 @@ public class TvBlockEntity extends BlockEntity {
     }
 
     public void setUrl(String newUrl) {
+        setMedia("youtube", newUrl);
+    }
+
+    public void setMedia(String type, String newUrl) {
+        mediaType = type;
         url = newUrl;
         setChanged();
         if (level != null) {
@@ -36,12 +46,17 @@ public class TvBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putString("url", url);
+        output.putString("media_type", mediaType);
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         url = input.getStringOr("url", "");
+        mediaType = input.getStringOr("media_type", "youtube");
+        if (!mediaType.equals("youtube") && !mediaType.equals("twitch") && !mediaType.equals("picture")) {
+            mediaType = "youtube";
+        }
     }
 
     @Override

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "side": "bunker:block/radioactive_barrel",
+  "end": "bunker:block/radioactive_barrel_top"
+ }
+}

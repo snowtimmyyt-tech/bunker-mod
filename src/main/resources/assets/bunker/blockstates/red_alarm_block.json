@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "bunker:block/red_alarm_block"
+  }
+ }
+}

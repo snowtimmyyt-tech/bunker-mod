@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "bunker:block/flicker_panel_on"
+  },
+  "lit=false": {
+   "model": "bunker:block/flicker_panel_off"
+  }
+ }
+}

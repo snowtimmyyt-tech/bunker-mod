@@ -26,6 +26,7 @@ import java.util.function.Function;
 public class BunkerMod implements ModInitializer {
     private static final List<Item> ITEMS = new ArrayList<>();
     public static BlockEntityType<TvBlockEntity> tvEntity;
+    public static BlockEntityType<RadioBlockEntity> radioEntity;
 
     @Override
     public void onInitialize() {
@@ -78,6 +79,40 @@ public class BunkerMod implements ModInitializer {
             item(name, p -> new BunkerDoorItem(door, s, p), new Item.Properties());
         }
 
+        // Bunker utility kit: 15 hand tools
+        for (String tool : new String[] {"maintenance_wrench","pipe_cutter","bolt_cutter","crowbar","screwdriver","wire_spool","fuse_puller","geiger_counter","signal_tester","flashlight","heavy_flashlight","emergency_radio","access_card","master_key","multitool"}) {
+            item(tool, Item::new, new Item.Properties().stacksTo(1));
+        }
+
+        // 25 facility blocks. Many glow, animate their texture, or throw particles.
+        facility("reinforced_bunker_wall", 0, EffectBlock.Kind.NONE);
+        facility("hazard_stripe_block", 0, EffectBlock.Kind.NONE);
+        facility("warning_panel", 4, EffectBlock.Kind.NONE);
+        facility("red_alarm_block", 10, EffectBlock.Kind.ALARM);
+        facility("green_status_block", 8, EffectBlock.Kind.NONE);
+        facility("blue_status_block", 8, EffectBlock.Kind.NONE);
+        facility("amber_status_block", 8, EffectBlock.Kind.NONE);
+        facility("rusted_steel", 0, EffectBlock.Kind.NONE);
+        facility("reinforced_floor", 0, EffectBlock.Kind.NONE);
+        facility("grated_floor", 0, EffectBlock.Kind.NONE);
+        facility("ventilation_grate", 0, EffectBlock.Kind.VENT);
+        facility("cable_tray", 0, EffectBlock.Kind.NONE);
+        facility("server_rack", 6, EffectBlock.Kind.NONE);
+        facility("power_generator", 7, EffectBlock.Kind.GENERATOR);
+        facility("coolant_tank", 0, EffectBlock.Kind.COOLANT);
+        facility("radioactive_barrel", 9, EffectBlock.Kind.BARREL);
+        facility("biohazard_crate", 0, EffectBlock.Kind.NONE);
+        facility("security_camera", 3, EffectBlock.Kind.NONE);
+        facility("emergency_button", 5, EffectBlock.Kind.NONE);
+        facility("emergency_shower", 0, EffectBlock.Kind.SHOWER);
+        facility("decontamination_tile", 3, EffectBlock.Kind.NONE);
+        Block flickerPanel = block("flicker_panel", p -> new FlickerLampBlock(false, p), BlockBehaviour.Properties.of()
+                .strength(0.5F).sound(SoundType.GLASS).lightLevel(state -> state.getValue(FlickerLampBlock.LIT) ? 12 : 0));
+        item("flicker_panel", p -> new BlockItem(flickerPanel, p), new Item.Properties().useBlockDescriptionPrefix());
+        facility("signal_relay", 6, EffectBlock.Kind.RELAY);
+        facility("archive_crate", 0, EffectBlock.Kind.NONE);
+        facility("blast_door_frame", 0, EffectBlock.Kind.NONE);
+
         int firstHorror = ITEMS.size();
         for (int height = 2; height <= 5; height++) {
             String name = "creaky_door_" + height + "x1";
@@ -93,12 +128,31 @@ public class BunkerMod implements ModInitializer {
         glowProp("restraint_chair", PropBlock.Kind.PROP, true, 0, 3, 0, 3, 13, 16, 13);
         glowProp("fuse_box", PropBlock.Kind.FUSE, false, 0, 3, 3, 13, 13, 14, 16);
 
-        Block tv = block("old_tv", TvBlock::new, BlockBehaviour.Properties.of()
-                .strength(1.5F).sound(SoundType.WOOD).noOcclusion().lightLevel(state -> state.getValue(TvBlock.ON) ? 7 : 0));
-        item("old_tv", p -> new BlockItem(tv, p), new Item.Properties().useBlockDescriptionPrefix());
+        List<Block> televisionBlocks = new ArrayList<>();
+        Block tv = registerTelevision("old_tv", false, 0);
+        televisionBlocks.add(tv);
+        // 25 additional vintage CRT/VCR combinations and 25 modern flat-screen/VCR combinations.
+        for (int i = 1; i <= 25; i++) televisionBlocks.add(registerTelevision("vintage_tv_" + String.format("%02d", i), false, i));
+        for (int i = 1; i <= 25; i++) televisionBlocks.add(registerTelevision("modern_tv_" + String.format("%02d", i), true, i));
         tvEntity = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("old_tv"),
-                FabricBlockEntityTypeBuilder.create(TvBlockEntity::new, tv).build());
+                FabricBlockEntityTypeBuilder.create(TvBlockEntity::new, televisionBlocks.toArray(Block[]::new)).build());
         TvCommand.register();
+
+        List<Block> radioBlocks = new ArrayList<>();
+        List<String> radioNames = new ArrayList<>(List.of("old_radio", "cathedral_radio", "transistor_radio", "military_radio", "boombox"));
+        for (int i = 1; i <= 10; i++) radioNames.add(String.format("vintage_radio_%02d", i));
+        for (int i = 1; i <= 10; i++) radioNames.add(String.format("modern_radio_%02d", i));
+        for (String radioName : radioNames) {
+            boolean modernRadio = radioName.startsWith("modern_") || radioName.equals("boombox");
+            Block radio = block(radioName, p -> new RadioBlock(modernRadio, p), BlockBehaviour.Properties.of()
+                    .strength(1.0F).sound(SoundType.WOOD).noOcclusion()
+                    .lightLevel(state -> state.getValue(RadioBlock.ON) ? 3 : 0));
+            item(radioName, p -> new BlockItem(radio, p), new Item.Properties().useBlockDescriptionPrefix());
+            radioBlocks.add(radio);
+        }
+        radioEntity = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("old_radio"),
+                FabricBlockEntityTypeBuilder.create(RadioBlockEntity::new, radioBlocks.toArray(Block[]::new)).build());
+        RadioCommand.register();
 
         Item horrorIcon = ITEMS.get(firstHorror);
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker_horrors"), FabricCreativeModeTab.builder()
@@ -113,6 +167,20 @@ public class BunkerMod implements ModInitializer {
                 .icon(() -> new ItemStack(icon))
                 .displayItems((params, output) -> ITEMS.subList(0, firstHorror).forEach(output::accept))
                 .build());
+    }
+
+    private static void facility(String name, int light, EffectBlock.Kind kind) {
+        Block made = block(name, p -> new EffectBlock(kind, p), BlockBehaviour.Properties.of()
+                .strength(2.5F).sound(SoundType.METAL).lightLevel(state -> light));
+        item(name, p -> new BlockItem(made, p), new Item.Properties().useBlockDescriptionPrefix());
+    }
+
+    private static Block registerTelevision(String name, boolean modern, int style) {
+        Block tv = block(name, TvBlock::new, BlockBehaviour.Properties.of()
+                .strength(1.5F).sound(modern ? SoundType.METAL : SoundType.WOOD).noOcclusion()
+                .lightLevel(state -> state.getValue(TvBlock.ON) ? 7 : 0));
+        item(name, p -> new BlockItem(tv, p), new Item.Properties().useBlockDescriptionPrefix());
+        return tv;
     }
 
     private static void structure(String name, Function<BlockBehaviour.Properties, Block> factory, boolean seeThrough) {
