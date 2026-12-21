@@ -69,9 +69,9 @@ public class BunkerMod implements ModInitializer {
 
         for (int size = 2; size <= 8; size++) {
             String name = "bunker_door_" + size + "x" + size;
-            Block door = block(name, BunkerDoorBlock::new, BlockBehaviour.Properties.of()
-                    .strength(5.0F, 1200.0F).sound(SoundType.METAL).noOcclusion().randomTicks());
             int s = size;
+            Block door = block(name, p -> BunkerDoorBlock.create(s, p), BlockBehaviour.Properties.of()
+                    .strength(5.0F, 1200.0F).sound(SoundType.METAL).noOcclusion().randomTicks());
             item(name, p -> new BunkerDoorItem(door, s, p), new Item.Properties());
         }
 

@@ -44,10 +44,7 @@ public class BunkerDoorItem extends Item {
 
         if (!level.isClientSide()) {
             for (int i = 0; i < spots.size(); i++) {
-                level.setBlock(spots.get(i), door.defaultBlockState()
-                        .setValue(BunkerDoorBlock.FACING, facing)
-                        .setValue(BunkerDoorBlock.COL, i % size)
-                        .setValue(BunkerDoorBlock.ROW, i / size), Block.UPDATE_CLIENTS);
+                level.setBlock(spots.get(i), ((BunkerDoorBlock) door).piece(facing, i % size, i / size), Block.UPDATE_CLIENTS);
             }
             level.playSound(null, base, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.6F, 0.6F);
             context.getItemInHand().consume(1, context.getPlayer());

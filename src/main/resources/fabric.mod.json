@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "bunker",
- "version": "1.4.0",
+ "version": "1.5.0",
  "name": "Bunker Mod",
  "description": "Flickering lights and creepy bunker doors",
  "environment": "*",

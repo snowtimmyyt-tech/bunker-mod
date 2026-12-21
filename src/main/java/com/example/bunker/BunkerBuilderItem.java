@@ -114,8 +114,8 @@ public class BunkerBuilderItem extends Item {
             // 3x3 entrance door
             for (int c = 0; c < 3; c++) {
                 for (int row = 0; row < 3; row++) {
-                    set(3 + c, 1 + row, 0, mod("bunker_door_3x3").setValue(BunkerDoorBlock.FACING, back)
-                            .setValue(BunkerDoorBlock.COL, c).setValue(BunkerDoorBlock.ROW, row));
+                    BunkerDoorBlock door = (BunkerDoorBlock) mod("bunker_door_3x3").getBlock();
+                    set(3 + c, 1 + row, 0, door.piece(back, c, row));
                 }
             }
 
