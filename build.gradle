@@ -80,7 +80,9 @@ tasks.register('generateBunkerAssets') {
             writeJson("assets/bunker/items/${name}.json", [model:[type:"minecraft:model",model:"bunker:item/${name}"]])
             lang["item.bunker.${name}"] = name.split('_').collect { it.capitalize() }.join(' ')
         }
-        writeJson('assets/bunker/lang/en_us.json', lang)
+        def mergedLang = new File(projectDir, 'src/main/resources/assets/bunker/lang/en_us.json')
+        mergedLang.parentFile.mkdirs()
+        mergedLang.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(lang))
     }
 }
 tasks.named('processResources').configure { dependsOn tasks.named('generateBunkerAssets') }
