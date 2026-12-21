@@ -13,6 +13,5 @@ jobs:
       - run: |
           CP=$(gradle -q cp | grep ^CP= | cut -c4-)
           echo "=====PROBE"
-          javap -p -cp "$CP" org.watermedia.api.player.SWEngine org.watermedia.api.player.AWTEngine org.watermedia.api.player.GFXEngine org.watermedia.api.player.MediaPlayer org.watermedia.api.player.MRL 'org.watermedia.api.player.MRL$Status'
-          javap -p -c -cp "$CP" org.watermedia.api.player.SWEngine | grep -E 'supports|ldc|bipush|PixelFormat' | head -40
+          javap -cp "$CP" org.watermedia.api.player.PlayerAPI | grep -iE "awt|sw|engine|player"
           echo "=====END"
