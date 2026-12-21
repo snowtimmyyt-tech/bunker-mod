@@ -6,6 +6,7 @@ import org.watermedia.api.player.MediaPlayer;
 import org.watermedia.api.player.PlayerAPI;
 import org.watermedia.api.util.PixelFormat;
 
+import java.net.URI;
 import java.nio.ByteBuffer;
 
 /** The only class that touches WaterMedia. It is never loaded when WaterMedia is missing. */
@@ -15,7 +16,7 @@ public class TvVideo {
     private HeadlessGFXEngine screen;
 
     public TvVideo(String url) {
-        mrl = PlayerAPI.mrl(url);
+        mrl = PlayerAPI.mrl(URI.create(url.trim()));
     }
 
     public void tick(int volume) {
