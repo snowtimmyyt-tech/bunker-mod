@@ -1,0 +1,139 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "doll_dress": "bunker:block/doll_dress",
+  "doll_face": "bunker:block/doll_face",
+  "doll_hair": "bunker:block/doll_hair",
+  "particle": "bunker:block/doll_dress"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    6
+   ],
+   "to": [
+    11,
+    6,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#doll_dress"
+    },
+    "south": {
+     "texture": "#doll_dress"
+    },
+    "east": {
+     "texture": "#doll_dress"
+    },
+    "west": {
+     "texture": "#doll_dress"
+    },
+    "up": {
+     "texture": "#doll_dress"
+    },
+    "down": {
+     "texture": "#doll_dress"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    6,
+    5
+   ],
+   "to": [
+    11,
+    12,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#doll_face"
+    },
+    "south": {
+     "texture": "#doll_hair"
+    },
+    "east": {
+     "texture": "#doll_hair"
+    },
+    "west": {
+     "texture": "#doll_hair"
+    },
+    "up": {
+     "texture": "#doll_hair"
+    },
+    "down": {
+     "texture": "#doll_face"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    2,
+    7
+   ],
+   "to": [
+    5,
+    6,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#doll_face"
+    },
+    "south": {
+     "texture": "#doll_face"
+    },
+    "east": {
+     "texture": "#doll_face"
+    },
+    "west": {
+     "texture": "#doll_face"
+    },
+    "up": {
+     "texture": "#doll_face"
+    },
+    "down": {
+     "texture": "#doll_face"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    2,
+    7
+   ],
+   "to": [
+    13,
+    6,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#doll_face"
+    },
+    "south": {
+     "texture": "#doll_face"
+    },
+    "east": {
+     "texture": "#doll_face"
+    },
+    "west": {
+     "texture": "#doll_face"
+    },
+    "up": {
+     "texture": "#doll_face"
+    },
+    "down": {
+     "texture": "#doll_face"
+    }
+   }
+  }
+ ]
+}

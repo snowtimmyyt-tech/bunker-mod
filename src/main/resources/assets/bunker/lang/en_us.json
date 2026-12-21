@@ -51,5 +51,22 @@
  "item.bunker.killer_apron": "Bloody Apron",
  "item.bunker.killer_pants": "Killer Trousers",
  "item.bunker.killer_boots": "Killer Boots",
- "block.bunker.killer_sign": "Serial Killer Warning Sign"
+ "block.bunker.killer_sign": "Serial Killer Warning Sign",
+ "subtitles.bunker.creak_open": "Door creaks open",
+ "subtitles.bunker.creak_close": "Door creaks shut",
+ "block.bunker.creaky_door_2x1": "Creaky Door 2x1",
+ "item.bunker.creaky_door_2x1": "Creaky Door 2x1",
+ "block.bunker.creaky_door_3x1": "Creaky Door 3x1",
+ "item.bunker.creaky_door_3x1": "Creaky Door 3x1",
+ "block.bunker.creaky_door_4x1": "Creaky Door 4x1",
+ "item.bunker.creaky_door_4x1": "Creaky Door 4x1",
+ "block.bunker.creaky_door_5x1": "Creaky Door 5x1",
+ "item.bunker.creaky_door_5x1": "Creaky Door 5x1",
+ "block.bunker.creepy_doll": "Creepy Doll",
+ "block.bunker.body_bag": "Body Bag",
+ "block.bunker.blood_bucket": "Blood Bucket",
+ "block.bunker.melted_candles": "Melted Candles",
+ "block.bunker.restraint_chair": "Restraint Chair",
+ "block.bunker.fuse_box": "Sparking Fuse Box",
+ "itemGroup.bunker_horrors": "Bunker Creaks and Horrors"
 }

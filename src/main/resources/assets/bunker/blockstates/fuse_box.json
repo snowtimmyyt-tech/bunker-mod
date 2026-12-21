@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,lit=true,on=true": {
+   "model": "bunker:block/fuse_box"
+  },
+  "facing=north,lit=true,on=false": {
+   "model": "bunker:block/fuse_box"
+  },
+  "facing=north,lit=false,on=true": {
+   "model": "bunker:block/fuse_box"
+  },
+  "facing=north,lit=false,on=false": {
+   "model": "bunker:block/fuse_box"
+  },
+  "facing=east,lit=true,on=true": {
+   "model": "bunker:block/fuse_box",
+   "y": 90
+  },
+  "facing=east,lit=true,on=false": {
+   "model": "bunker:block/fuse_box",
+   "y": 90
+  },
+  "facing=east,lit=false,on=true": {
+   "model": "bunker:block/fuse_box",
+   "y": 90
+  },
+  "facing=east,lit=false,on=false": {
+   "model": "bunker:block/fuse_box",
+   "y": 90
+  },
+  "facing=south,lit=true,on=true": {
+   "model": "bunker:block/fuse_box",
+   "y": 180
+  },
+  "facing=south,lit=true,on=false": {
+   "model": "bunker:block/fuse_box",
+   "y": 180
+  },
+  "facing=south,lit=false,on=true": {
+   "model": "bunker:block/fuse_box",
+   "y": 180
+  },
+  "facing=south,lit=false,on=false": {
+   "model": "bunker:block/fuse_box",
+   "y": 180
+  },
+  "facing=west,lit=true,on=true": {
+   "model": "bunker:block/fuse_box",
+   "y": 270
+  },
+  "facing=west,lit=true,on=false": {
+   "model": "bunker:block/fuse_box",
+   "y": 270
+  },
+  "facing=west,lit=false,on=true": {
+   "model": "bunker:block/fuse_box",
+   "y": 270
+  },
+  "facing=west,lit=false,on=false": {
+   "model": "bunker:block/fuse_box",
+   "y": 270
+  }
+ }
+}

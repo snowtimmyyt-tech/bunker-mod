@@ -75,11 +75,33 @@ public class BunkerMod implements ModInitializer {
             item(name, p -> new BunkerDoorItem(door, s, p), new Item.Properties());
         }
 
+        int firstHorror = ITEMS.size();
+        for (int height = 2; height <= 5; height++) {
+            String name = "creaky_door_" + height + "x1";
+            int h = height;
+            Block door = block(name, p -> new CreakyDoorBlock(h, p), BlockBehaviour.Properties.of()
+                    .strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion());
+            item(name, p -> new CreakyDoorItem(door, h, p), new Item.Properties());
+        }
+        prop("creepy_doll", PropBlock.Kind.DOLL, false, 0, 3, 0, 5, 13, 12, 11);
+        prop("body_bag", PropBlock.Kind.PROP, true, 0, 3, 0, 0, 13, 6, 16);
+        prop("blood_bucket", PropBlock.Kind.PROP, true, 0, 4, 0, 4, 12, 9, 12);
+        prop("melted_candles", PropBlock.Kind.CANDLES, false, 9, 2, 0, 3, 11, 11, 14);
+        prop("restraint_chair", PropBlock.Kind.PROP, true, 0, 3, 0, 3, 13, 16, 13);
+        prop("fuse_box", PropBlock.Kind.FUSE, false, 0, 3, 3, 13, 13, 14, 16);
+
+        Item horrorIcon = ITEMS.get(firstHorror);
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker_horrors"), FabricCreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.bunker_horrors"))
+                .icon(() -> new ItemStack(horrorIcon))
+                .displayItems((params, output) -> ITEMS.subList(firstHorror, ITEMS.size()).forEach(output::accept))
+                .build());
+
         Item icon = BuiltInRegistries.ITEM.getValue(id("bunker_door_3x3"));
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker"), FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.bunker"))
                 .icon(() -> new ItemStack(icon))
-                .displayItems((params, output) -> ITEMS.forEach(output::accept))
+                .displayItems((params, output) -> ITEMS.subList(0, firstHorror).forEach(output::accept))
                 .build());
     }
 
@@ -91,6 +113,12 @@ public class BunkerMod implements ModInitializer {
 
     private static void armor(String name, ArmorType type) {
         item(name, Item::new, new Item.Properties().humanoidArmor(KillerArmor.MATERIAL, type));
+    }
+
+    private static void prop(String name, PropBlock.Kind kind, boolean solid, int light, double... box) {
+        Block prop = block(name, p -> new PropBlock(kind, box, solid, p), BlockBehaviour.Properties.of()
+                .strength(0.5F).sound(SoundType.METAL).noOcclusion().randomTicks().lightLevel(state -> light));
+        item(name, p -> new BlockItem(prop, p), new Item.Properties().useBlockDescriptionPrefix());
     }
 
     private static void prop(String name, PropBlock.Kind kind, boolean solid, double... box) {

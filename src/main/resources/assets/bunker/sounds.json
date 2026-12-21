@@ -28,5 +28,17 @@
   "sounds": [
    "bunker:siren"
   ]
+ },
+ "creak_open": {
+  "subtitle": "subtitles.bunker.creak_open",
+  "sounds": [
+   "bunker:creak_open"
+  ]
+ },
+ "creak_close": {
+  "subtitle": "subtitles.bunker.creak_close",
+  "sounds": [
+   "bunker:creak_close"
+  ]
  }
 }

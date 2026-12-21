@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "bucket": "bunker:block/bucket",
+  "bucket_top": "bunker:block/bucket_top",
+  "particle": "bunker:block/bucket"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    9,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bucket"
+    },
+    "south": {
+     "texture": "#bucket"
+    },
+    "east": {
+     "texture": "#bucket"
+    },
+    "west": {
+     "texture": "#bucket"
+    },
+    "up": {
+     "texture": "#bucket_top"
+    },
+    "down": {
+     "texture": "#bucket"
+    }
+   }
+  }
+ ]
+}

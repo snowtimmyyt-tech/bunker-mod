@@ -1,0 +1,73 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "bag": "bunker:block/bag",
+  "particle": "bunker:block/bag"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    -6
+   ],
+   "to": [
+    13,
+    5,
+    20
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bag"
+    },
+    "south": {
+     "texture": "#bag"
+    },
+    "east": {
+     "texture": "#bag"
+    },
+    "west": {
+     "texture": "#bag"
+    },
+    "up": {
+     "texture": "#bag"
+    },
+    "down": {
+     "texture": "#bag"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0,
+    20
+   ],
+   "to": [
+    12,
+    6,
+    26
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bag"
+    },
+    "south": {
+     "texture": "#bag"
+    },
+    "east": {
+     "texture": "#bag"
+    },
+    "west": {
+     "texture": "#bag"
+    },
+    "up": {
+     "texture": "#bag"
+    },
+    "down": {
+     "texture": "#bag"
+    }
+   }
+  }
+ ]
+}

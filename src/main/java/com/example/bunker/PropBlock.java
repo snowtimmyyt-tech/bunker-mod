@@ -26,7 +26,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** All the creepy props. The kind decides what each one does. */
 public class PropBlock extends Block {
-    public enum Kind { PROP, HOOK, EYES, RADIO, PIPE, VENT, ALARM, GRATE, LOCKER, PHONE }
+    public enum Kind { PROP, HOOK, EYES, RADIO, PIPE, VENT, ALARM, GRATE, LOCKER, PHONE, DOLL, CANDLES, FUSE }
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ON = BooleanProperty.create("on");
@@ -73,7 +73,7 @@ public class PropBlock extends Block {
 
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        if (kind == Kind.EYES && !level.isClientSide() && !oldState.is(this)) {
+        if ((kind == Kind.EYES || kind == Kind.DOLL) && !level.isClientSide() && !oldState.is(this)) {
             level.scheduleTick(pos, this, 10);
         }
     }
@@ -126,7 +126,22 @@ public class PropBlock extends Block {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (kind == Kind.EYES) {
+        if (kind == Kind.DOLL) {
+            // turns toward the closest player, but only while they are looking somewhere else
+            Player near = level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), 12, false);
+            if (near != null) {
+                double dx = near.getX() - pos.getX() - 0.5, dz = near.getZ() - pos.getZ() - 0.5;
+                double length = Math.max(0.01, Math.sqrt(dx * dx + dz * dz));
+                double looking = -(near.getLookAngle().x * dx + near.getLookAngle().z * dz) / length;
+                Direction toward = Math.abs(dx) > Math.abs(dz)
+                        ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                if (looking < 0.2 && toward != state.getValue(FACING)) {
+                    level.setBlock(pos, state.setValue(FACING, toward), Block.UPDATE_ALL);
+                    play(level, pos, BunkerSounds.WHISPER, 0.3F, 1.6F);
+                }
+            }
+            level.scheduleTick(pos, this, 10);
+        } else if (kind == Kind.EYES) {
             // the eyes shut when you get close and open again after you back away
             Player near = level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), state.getValue(ON) ? 5 : 9, false);
             boolean open = near == null && (state.getValue(ON) || random.nextInt(8) == 0);
@@ -174,6 +189,18 @@ public class PropBlock extends Block {
                 }
                 if (random.nextInt(3) == 0) {
                     level.playLocalSound(x, y, z, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.2F, 0.5F, false);
+                }
+            }
+            case CANDLES -> {
+                level.addParticle(ParticleTypes.SMOKE, x + random.nextDouble() * 0.3 - 0.15, pos.getY() + 0.85, z, 0, 0.01, 0);
+            }
+            case FUSE -> {
+                if (random.nextInt(3) == 0) {
+                    for (int i = 0; i < 8; i++) {
+                        level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z,
+                                random.nextDouble() - 0.5, random.nextDouble() - 0.5, random.nextDouble() - 0.5);
+                    }
+                    level.playLocalSound(x, y, z, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.25F, 1.9F, false);
                 }
             }
             case HOOK -> {

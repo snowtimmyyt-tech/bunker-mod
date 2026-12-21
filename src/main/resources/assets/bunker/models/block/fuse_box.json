@@ -1,0 +1,74 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "bucket": "bunker:block/bucket",
+  "fuse": "bunker:block/fuse",
+  "particle": "bunker:block/bucket"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    3,
+    13
+   ],
+   "to": [
+    13,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#fuse"
+    },
+    "south": {
+     "texture": "#fuse"
+    },
+    "east": {
+     "texture": "#fuse"
+    },
+    "west": {
+     "texture": "#fuse"
+    },
+    "up": {
+     "texture": "#fuse"
+    },
+    "down": {
+     "texture": "#fuse"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    14,
+    14
+   ],
+   "to": [
+    9,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bucket"
+    },
+    "south": {
+     "texture": "#bucket"
+    },
+    "east": {
+     "texture": "#bucket"
+    },
+    "west": {
+     "texture": "#bucket"
+    },
+    "up": {
+     "texture": "#bucket"
+    },
+    "down": {
+     "texture": "#bucket"
+    }
+   }
+  }
+ ]
+}
