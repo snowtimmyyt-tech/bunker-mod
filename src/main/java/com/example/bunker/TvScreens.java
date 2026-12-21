@@ -39,8 +39,8 @@ public final class TvScreens {
     private static final class Screen {
         final Identifier id;
         final DynamicTexture texture;
-        String url = "";
-        String mediaType = "youtube";
+        volatile String url = "";
+        volatile String mediaType = "youtube";
         volatile int[] stillImage;
         volatile String loadedImageUrl = "";
         TvVideo video;

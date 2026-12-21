@@ -1,6 +1,5 @@
 package com.example.bunker;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -55,11 +54,7 @@ public class TvBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level.isClientSide()) {
-            if (state.getValue(ON) && level.getBlockEntity(pos) instanceof TvBlockEntity tv) {
-                Minecraft.getInstance().setScreen(new TvScreen(pos, tv.mediaType(), tv.url()));
-            }
-        } else if (!state.getValue(ON)) {
+        if (!level.isClientSide() && !state.getValue(ON)) {
             level.setBlock(pos, state.setValue(ON, true), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.12F, 2.0F);
         }

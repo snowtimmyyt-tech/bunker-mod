@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
  "id": "bunker",
- "version": "1.7.0",
+ "version": "1.8.0",
  "name": "Bunker Mod",
- "description": "Flickering lights and creepy bunker doors",
+ "description": "A horror bunker packed with unsettling props, flickering lights, and a fully interactive CRT television",
  "environment": "*",
  "entrypoints": {
   "main": [

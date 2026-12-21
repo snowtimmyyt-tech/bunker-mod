@@ -2,8 +2,11 @@ package com.example.bunker;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionResult;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -20,6 +23,18 @@ public class BunkerClient implements ClientModInitializer {
     public void onInitializeClient() {
         BlockEntityRenderers.register(BunkerMod.tvEntity, context -> new TvRenderer());
         ClientTickEvents.END_CLIENT_TICK.register(TvScreens::tick);
+
+        // The first click powers on through the block's normal server interaction.
+        // Clicking an already-powered TV opens this client-only control panel.
+        UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
+            if (world.isClientSide() && world.getBlockState(hit.getBlockPos()).getBlock() instanceof TvBlock
+                    && world.getBlockState(hit.getBlockPos()).getValue(TvBlock.ON)
+                    && world.getBlockEntity(hit.getBlockPos()) instanceof TvBlockEntity tv) {
+                Minecraft.getInstance().setScreen(new TvScreen(hit.getBlockPos(), tv.mediaType(), tv.url()));
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.PASS;
+        });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.level != lastLevel) {
