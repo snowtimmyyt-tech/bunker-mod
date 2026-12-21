@@ -105,7 +105,11 @@ public final class TvScreens {
                 if (!screen.url.isEmpty() && screen.mediaType.equals("picture")) {
                     loadPicture(screen, screen.url);
                 } else if (HAS_WATERMEDIA && !screen.url.isEmpty()) {
-                    screen.video = new TvVideo(screen.url);
+                    try {
+                        screen.video = new TvVideo(normalizeMediaUrl(screen.url));
+                    } catch (RuntimeException invalidUrl) {
+                        screen.stopVideo(); // Invalid URLs leave static on screen; never crash the client tick.
+                    }
                 }
             }
             if (screen.video != null) screen.video.tick((int) Math.max(0, 100 - distance * 7));
@@ -118,6 +122,30 @@ public final class TvScreens {
         }
     }
 
+    private static String normalizeMediaUrl(String raw) {
+        String value = raw == null ? "" : raw.trim();
+        java.net.URI uri = java.net.URI.create(value);
+        String scheme = uri.getScheme();
+        if (!"https".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) throw new IllegalArgumentException("Only HTTP(S) URLs are supported");
+        String host = uri.getHost();
+        if (host == null) throw new IllegalArgumentException("Invalid media URL");
+        String lowerHost = host.toLowerCase(java.util.Locale.ROOT);
+        String path = uri.getPath() == null ? "" : uri.getPath();
+        if (lowerHost.equals("youtu.be")) {
+            String id = path.replaceFirst("^/", "").split("/")[0];
+            if (id.isBlank()) throw new IllegalArgumentException("Missing YouTube video ID");
+            return "https://www.youtube.com/watch?v=" + id;
+        }
+        if (lowerHost.equals("youtube.com") || lowerHost.equals("www.youtube.com") || lowerHost.equals("m.youtube.com") || lowerHost.equals("music.youtube.com")) {
+            if (path.startsWith("/shorts/") || path.startsWith("/embed/") || path.startsWith("/live/")) {
+                String id = path.substring(path.lastIndexOf('/') + 1).split("[?&]")[0];
+                if (id.isBlank()) throw new IllegalArgumentException("Missing YouTube video ID");
+                return "https://www.youtube.com/watch?v=" + id;
+            }
+            if (path.equals("/watch") && uri.getRawQuery() != null && java.util.Arrays.stream(uri.getRawQuery().split("&")).anyMatch(q -> q.startsWith("v="))) return "https://www.youtube.com/watch?" + uri.getRawQuery();
+        }
+        return uri.toASCIIString();
+    }
     private static void loadPicture(Screen screen, String url) {
         IMAGE_LOADER.execute(() -> {
             HttpURLConnection connection = null;
