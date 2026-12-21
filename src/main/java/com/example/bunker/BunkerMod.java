@@ -83,12 +83,12 @@ public class BunkerMod implements ModInitializer {
                     .strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion());
             item(name, p -> new CreakyDoorItem(door, h, p), new Item.Properties());
         }
-        prop("creepy_doll", PropBlock.Kind.DOLL, false, 0, 3, 0, 5, 13, 12, 11);
-        prop("body_bag", PropBlock.Kind.PROP, true, 0, 3, 0, 0, 13, 6, 16);
-        prop("blood_bucket", PropBlock.Kind.PROP, true, 0, 4, 0, 4, 12, 9, 12);
-        prop("melted_candles", PropBlock.Kind.CANDLES, false, 9, 2, 0, 3, 11, 11, 14);
-        prop("restraint_chair", PropBlock.Kind.PROP, true, 0, 3, 0, 3, 13, 16, 13);
-        prop("fuse_box", PropBlock.Kind.FUSE, false, 0, 3, 3, 13, 13, 14, 16);
+        glowProp("creepy_doll", PropBlock.Kind.DOLL, false, 0, 3, 0, 5, 13, 12, 11);
+        glowProp("body_bag", PropBlock.Kind.PROP, true, 0, 3, 0, 0, 13, 6, 16);
+        glowProp("blood_bucket", PropBlock.Kind.PROP, true, 0, 4, 0, 4, 12, 9, 12);
+        glowProp("melted_candles", PropBlock.Kind.CANDLES, false, 9, 2, 0, 3, 11, 11, 14);
+        glowProp("restraint_chair", PropBlock.Kind.PROP, true, 0, 3, 0, 3, 13, 16, 13);
+        glowProp("fuse_box", PropBlock.Kind.FUSE, false, 0, 3, 3, 13, 13, 14, 16);
 
         Item horrorIcon = ITEMS.get(firstHorror);
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker_horrors"), FabricCreativeModeTab.builder()
@@ -115,7 +115,7 @@ public class BunkerMod implements ModInitializer {
         item(name, Item::new, new Item.Properties().humanoidArmor(KillerArmor.MATERIAL, type));
     }
 
-    private static void prop(String name, PropBlock.Kind kind, boolean solid, int light, double... box) {
+    private static void glowProp(String name, PropBlock.Kind kind, boolean solid, int light, double... box) {
         Block prop = block(name, p -> new PropBlock(kind, box, solid, p), BlockBehaviour.Properties.of()
                 .strength(0.5F).sound(SoundType.METAL).noOcclusion().randomTicks().lightLevel(state -> light));
         item(name, p -> new BlockItem(prop, p), new Item.Properties().useBlockDescriptionPrefix());
