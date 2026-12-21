@@ -9,18 +9,30 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Random;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/** One picture per switched-on TV, redrawn every tick with static, scan lines and a rolling bar. */
+/** CRT output pipeline: video or picture feed, scanlines, rolling sync, flicker and signal noise. */
 public final class TvScreens {
     private static final int WIDTH = 128;
     private static final int HEIGHT = 96;
     private static final Map<BlockPos, Screen> SCREENS = new HashMap<>();
     private static final boolean HAS_WATERMEDIA = FabricLoader.getInstance().isModLoaded("watermedia");
     private static final Random RANDOM = new Random();
+    private static final ExecutorService IMAGE_LOADER = Executors.newSingleThreadExecutor(r -> {
+        Thread thread = new Thread(r, "Bunker-TV-image-loader");
+        thread.setDaemon(true);
+        return thread;
+    });
     private static Object lastLevel;
     private static int counter;
 
@@ -28,6 +40,9 @@ public final class TvScreens {
         final Identifier id;
         final DynamicTexture texture;
         String url = "";
+        String mediaType = "youtube";
+        volatile int[] stillImage;
+        volatile String loadedImageUrl = "";
         TvVideo video;
         int ticks;
 
@@ -50,7 +65,6 @@ public final class TvScreens {
         }
     }
 
-    /** Called by the renderer. Returns the texture to draw for this TV. */
     public static Identifier texture(TvBlockEntity tv) {
         Screen screen = SCREENS.get(tv.getBlockPos());
         if (screen == null) {
@@ -82,10 +96,17 @@ public final class TvScreens {
                 all.remove();
                 continue;
             }
-            if (!tv.url().equals(screen.url)) {
+            if (!tv.url().equals(screen.url) || !tv.mediaType().equals(screen.mediaType)) {
                 screen.stopVideo();
                 screen.url = tv.url();
-                if (HAS_WATERMEDIA && !screen.url.isEmpty()) screen.video = new TvVideo(screen.url);
+                screen.mediaType = tv.mediaType();
+                screen.stillImage = null;
+                screen.loadedImageUrl = "";
+                if (!screen.url.isEmpty() && screen.mediaType.equals("picture")) {
+                    loadPicture(screen, screen.url);
+                } else if (HAS_WATERMEDIA && !screen.url.isEmpty()) {
+                    screen.video = new TvVideo(screen.url);
+                }
             }
             if (screen.video != null) screen.video.tick((int) Math.max(0, 100 - distance * 7));
             boolean picture = draw(screen);
@@ -97,21 +118,69 @@ public final class TvScreens {
         }
     }
 
+    private static void loadPicture(Screen screen, String url) {
+        IMAGE_LOADER.execute(() -> {
+            HttpURLConnection connection = null;
+            try {
+                connection = (HttpURLConnection) new URL(url).openConnection();
+                connection.setConnectTimeout(8000);
+                connection.setReadTimeout(12000);
+                connection.setInstanceFollowRedirects(true);
+                connection.setRequestProperty("User-Agent", "BunkerMod-OldTV/1.8");
+                try (InputStream stream = connection.getInputStream()) {
+                    BufferedImage source = ImageIO.read(stream);
+                    if (source == null || source.getWidth() > 8192 || source.getHeight() > 8192) return;
+                    int[] pixels = new int[WIDTH * HEIGHT];
+                    for (int y = 0; y < HEIGHT; y++) {
+                        int sy = y * source.getHeight() / HEIGHT;
+                        for (int x = 0; x < WIDTH; x++) {
+                            int sx = x * source.getWidth() / WIDTH;
+                            pixels[y * WIDTH + x] = source.getRGB(sx, sy);
+                        }
+                    }
+                    if (url.equals(screen.url) && screen.mediaType.equals("picture")) {
+                        screen.stillImage = pixels;
+                        screen.loadedImageUrl = url;
+                    }
+                }
+            } catch (Exception ignored) {
+                // A bad or unreachable image URL leaves the TV showing live static.
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+        });
+    }
+
     private static boolean draw(Screen screen) {
         int[] pixels = new int[WIDTH * HEIGHT];
-        boolean picture = screen.video != null && screen.video.frame(pixels, WIDTH, HEIGHT);
+        boolean videoFrame = screen.video != null && screen.video.frame(pixels, WIDTH, HEIGHT);
+        boolean picture = videoFrame || (screen.stillImage != null && screen.url.equals(screen.loadedImageUrl));
+        if (!videoFrame && picture) System.arraycopy(screen.stillImage, 0, pixels, 0, pixels.length);
+
         int bar = screen.ticks * 3 % (HEIGHT + 30) - 15;
+        double flicker = 0.91 + RANDOM.nextDouble() * 0.09;
+        if (screen.ticks % 47 == 0) flicker *= 0.72;
         NativeImage image = screen.texture.getPixels();
         for (int y = 0; y < HEIGHT; y++) {
-            double line = (y % 3 == 0 ? 0.55 : 1.0) * (Math.abs(y - bar) < 7 ? 1.25 : 1.0);
+            int bandShift = (screen.ticks % 19 < 2 && y % 11 < 3) ? RANDOM.nextInt(5) - 2 : 0;
+            double scanline = y % 3 == 0 ? 0.58 : 1.0;
+            double roll = Math.abs(y - bar) < 7 ? 1.24 : 1.0;
             for (int x = 0; x < WIDTH; x++) {
-                int colour = pixels[y * WIDTH + x];
-                int grain = picture ? RANDOM.nextInt(31) - 15 : 0;
-                int noise = picture ? 0 : 30 + RANDOM.nextInt(200);
+                int sx = Math.floorMod(x + bandShift + (y % 17 == 0 && screen.ticks % 5 == 0 ? 1 : 0), WIDTH);
+                int colour = pixels[y * WIDTH + sx];
+                int grain = picture ? RANDOM.nextInt(25) - 12 : 0;
+                int noise = picture ? 0 : 24 + RANDOM.nextInt(210);
                 int r = picture ? (colour >> 16 & 255) + grain : noise;
                 int g = picture ? (colour >> 8 & 255) + grain : noise;
                 int b = picture ? (colour & 255) + grain : noise;
-                image.setPixel(x, y, 0xFF000000 | clamp(r * line) << 16 | clamp(g * line) << 8 | clamp(b * line));
+                if (picture && RANDOM.nextInt(700) == 0) {
+                    r = RANDOM.nextInt(256);
+                    g = RANDOM.nextInt(256);
+                    b = RANDOM.nextInt(256);
+                }
+                double brightness = scanline * roll * flicker;
+                image.setPixel(x, y, 0xFF000000 | clamp(r * brightness) << 16
+                        | clamp(g * brightness) << 8 | clamp(b * brightness));
             }
         }
         screen.texture.upload();

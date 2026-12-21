@@ -1,5 +1,6 @@
 package com.example.bunker;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -21,7 +22,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Right-click turns it on and off. Use /tv <link> while looking at it to pick what it plays. */
+/** Old CRT television: click once to power on, click again to open its controls. */
 public class TvBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ON = BooleanProperty.create("on");
@@ -54,8 +55,12 @@ public class TvBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide()) {
-            level.setBlock(pos, state.cycle(ON), Block.UPDATE_ALL);
+        if (level.isClientSide()) {
+            if (state.getValue(ON) && level.getBlockEntity(pos) instanceof TvBlockEntity tv) {
+                Minecraft.getInstance().setScreen(new TvScreen(pos, tv.mediaType(), tv.url()));
+            }
+        } else if (!state.getValue(ON)) {
+            level.setBlock(pos, state.setValue(ON, true), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.12F, 2.0F);
         }
         return InteractionResult.SUCCESS;
