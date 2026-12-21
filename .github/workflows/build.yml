@@ -17,3 +17,10 @@ jobs:
         with:
           name: bunker-mod-jar
           path: build/libs/*.jar
+      - name: Start a test server with the mod
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          (sleep 150; echo stop) | timeout 400 gradle runServer --no-daemon --args=nogui 2>&1 | tee server.log || true
+          grep -q 'Done (' server.log
+          ! grep -E "(ERROR|Exception).*bunker|Couldn't parse|Failed to load" server.log
