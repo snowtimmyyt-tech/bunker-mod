@@ -1,0 +1,19 @@
+{
+ "schemaVersion": 1,
+ "id": "bunker",
+ "version": "1.0.0",
+ "name": "Bunker Mod",
+ "description": "Flickering lights and creepy bunker doors",
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "com.example.bunker.BunkerMod"
+  ]
+ },
+ "depends": {
+  "fabricloader": ">=0.20.1",
+  "minecraft": "~26.3",
+  "java": ">=25",
+  "fabric-api": "*"
+ }
+}

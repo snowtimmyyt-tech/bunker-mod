@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "bunker:block/flickering_lamp_on"
+  },
+  "lit=false": {
+   "model": "bunker:block/flickering_lamp_off"
+  }
+ }
+}

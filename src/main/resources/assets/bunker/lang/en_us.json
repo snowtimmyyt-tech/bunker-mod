@@ -1,0 +1,18 @@
+{
+ "block.bunker.flickering_lamp": "Flickering Lamp",
+ "block.bunker.broken_lamp": "Broken Lamp",
+ "block.bunker.bunker_door_2x2": "Bunker Door 2x2",
+ "item.bunker.bunker_door_2x2": "Bunker Door 2x2",
+ "block.bunker.bunker_door_3x3": "Bunker Door 3x3",
+ "item.bunker.bunker_door_3x3": "Bunker Door 3x3",
+ "block.bunker.bunker_door_4x4": "Bunker Door 4x4",
+ "item.bunker.bunker_door_4x4": "Bunker Door 4x4",
+ "block.bunker.bunker_door_5x5": "Bunker Door 5x5",
+ "item.bunker.bunker_door_5x5": "Bunker Door 5x5",
+ "block.bunker.bunker_door_6x6": "Bunker Door 6x6",
+ "item.bunker.bunker_door_6x6": "Bunker Door 6x6",
+ "block.bunker.bunker_door_7x7": "Bunker Door 7x7",
+ "item.bunker.bunker_door_7x7": "Bunker Door 7x7",
+ "block.bunker.bunker_door_8x8": "Bunker Door 8x8",
+ "item.bunker.bunker_door_8x8": "Bunker Door 8x8"
+}

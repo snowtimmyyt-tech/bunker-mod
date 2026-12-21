@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "bunker:block/broken_lamp_on"
+  },
+  "lit=false": {
+   "model": "bunker:block/broken_lamp_off"
+  }
+ }
+}
