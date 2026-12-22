@@ -31,6 +31,8 @@ public class BunkerMod implements ModInitializer {
     @Override
     public void onInitialize() {
         Object hum = BunkerSounds.HUM;   // loads and registers the sounds
+        HauntDirector.register();
+        ToolsHandler.register();
         lamp("flickering_lamp", false);
         lamp("broken_lamp", true);
 
@@ -81,7 +83,13 @@ public class BunkerMod implements ModInitializer {
 
         // Bunker utility kit: 15 hand tools
         for (String tool : new String[] {"maintenance_wrench","pipe_cutter","bolt_cutter","crowbar","screwdriver","wire_spool","fuse_puller","geiger_counter","signal_tester","flashlight","heavy_flashlight","emergency_radio","access_card","master_key","multitool"}) {
-            item(tool, Item::new, new Item.Properties().stacksTo(1));
+            switch (tool) {
+                case "flashlight" -> item(tool, Item::new, new Item.Properties().durability(1200));
+                case "heavy_flashlight" -> item(tool, Item::new, new Item.Properties().durability(3600));
+                case "signal_tester" -> item(tool, SignalTesterItem::new, new Item.Properties().stacksTo(1));
+                case "emergency_radio" -> item(tool, EmergencyRadioItem::new, new Item.Properties().stacksTo(1));
+                default -> item(tool, Item::new, new Item.Properties().stacksTo(1));
+            }
         }
 
         // 25 facility blocks. Many glow, animate their texture, or throw particles.

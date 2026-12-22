@@ -212,6 +212,8 @@ final class BunkerContent {
     }
 
     static void registerHaunt() {
+        Block subject = BunkerMod.block("test_subject", SubjectBlock::new, BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.WOOL).noOcclusion());
+        BunkerMod.item("test_subject", p -> new BlockItem(subject, p), new Item.Properties().useBlockDescriptionPrefix());
         BunkerMod.structure("bloody_tiles", Block::new, false);
         BunkerMod.structure("bloody_bricks", Block::new, false);
         BunkerMod.structure("bloody_planks", Block::new, false);
@@ -296,7 +298,7 @@ final class BunkerContent {
         BunkerMod.glowProp("iron_maiden", PropBlock.Kind.PROP, true, 0, 3, 0, 2, 13, 16, 14);
         BunkerMod.glowProp("scarecrow", PropBlock.Kind.DOLL, false, 0, 2, 0, 6, 14, 16, 10);
         BunkerMod.glowProp("altar_slab", PropBlock.Kind.PROP, true, 0, 0, 0, 2, 16, 9, 14);
-        BunkerMod.glowProp("mannequin", PropBlock.Kind.DOLL, false, 0, 2, 0, 6, 14, 16, 10);
+        BunkerMod.glowProp("mannequin", PropBlock.Kind.STALKER, false, 0, 2, 0, 6, 14, 16, 10);
         BunkerMod.glowProp("old_gramophone", PropBlock.Kind.RADIO, true, 0, 3, 0, 2, 14, 16, 13);
         BunkerMod.glowProp("wall_telephone", PropBlock.Kind.PHONE, true, 0, 2, 3, 12, 12, 12, 16);
         Block warning_beacon = BunkerMod.block("warning_beacon", p -> new PropBlock(PropBlock.Kind.ALARM, new double[] {4, 0, 4, 12, 8, 12}, false, p), BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.METAL).noOcclusion().randomTicks().lightLevel(state -> state.getValue(PropBlock.LIT) ? 12 : 0));

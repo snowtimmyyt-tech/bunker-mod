@@ -45,7 +45,7 @@ public class FlickerLampBlock extends Block {
     }
 
     /** Kills every lamp around the center at once. */
-    private static void blackout(ServerLevel level, BlockPos center, long until) {
+    static void blackout(ServerLevel level, BlockPos center, long until) {
         BLACKOUTS.put(level, new Blackout(center.immutable(), until));
         for (BlockPos p : BlockPos.betweenClosed(center.offset(-12, -6, -12), center.offset(12, 6, 12))) {
             BlockState other = level.getBlockState(p);

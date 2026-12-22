@@ -70,9 +70,25 @@ public class RadioBlock extends Block implements EntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && !state.getValue(ON)) {
             level.setBlock(pos, state.setValue(ON, true), Block.UPDATE_ALL);
+            level.scheduleTick(pos, this, 100);
             level.playSound(null, pos, SoundEvents.COMPARATOR_CLICK, SoundSource.BLOCKS, 0.6F, 1.4F);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        if (!level.isClientSide() && state.getValue(ON) && !oldState.is(this)) level.scheduleTick(pos, this, 100);
+    }
+
+    /** A radio that is on but has no station mumbles an old voice log now and then. */
+    @Override
+    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!state.getValue(ON)) return;
+        if (level.getBlockEntity(pos) instanceof RadioBlockEntity radio && radio.url().isEmpty() && random.nextInt(3) == 0) {
+            level.playSound(null, pos, BunkerSounds.LOGS[random.nextInt(BunkerSounds.LOGS.length)], SoundSource.BLOCKS, 1.4F, 1.0F);
+        }
+        level.scheduleTick(pos, this, 120 + random.nextInt(160));
     }
 
     @Override

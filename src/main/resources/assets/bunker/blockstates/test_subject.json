@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,pose=0": {
+   "model": "bunker:block/test_subject_0"
+  },
+  "facing=north,pose=1": {
+   "model": "bunker:block/test_subject_1"
+  },
+  "facing=north,pose=2": {
+   "model": "bunker:block/test_subject_2"
+  },
+  "facing=north,pose=3": {
+   "model": "bunker:block/test_subject_3"
+  },
+  "facing=east,pose=0": {
+   "model": "bunker:block/test_subject_0",
+   "y": 90
+  },
+  "facing=east,pose=1": {
+   "model": "bunker:block/test_subject_1",
+   "y": 90
+  },
+  "facing=east,pose=2": {
+   "model": "bunker:block/test_subject_2",
+   "y": 90
+  },
+  "facing=east,pose=3": {
+   "model": "bunker:block/test_subject_3",
+   "y": 90
+  },
+  "facing=south,pose=0": {
+   "model": "bunker:block/test_subject_0",
+   "y": 180
+  },
+  "facing=south,pose=1": {
+   "model": "bunker:block/test_subject_1",
+   "y": 180
+  },
+  "facing=south,pose=2": {
+   "model": "bunker:block/test_subject_2",
+   "y": 180
+  },
+  "facing=south,pose=3": {
+   "model": "bunker:block/test_subject_3",
+   "y": 180
+  },
+  "facing=west,pose=0": {
+   "model": "bunker:block/test_subject_0",
+   "y": 270
+  },
+  "facing=west,pose=1": {
+   "model": "bunker:block/test_subject_1",
+   "y": 270
+  },
+  "facing=west,pose=2": {
+   "model": "bunker:block/test_subject_2",
+   "y": 270
+  },
+  "facing=west,pose=3": {
+   "model": "bunker:block/test_subject_3",
+   "y": 270
+  }
+ }
+}

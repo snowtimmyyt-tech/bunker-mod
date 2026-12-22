@@ -177,6 +177,22 @@ public class WideDoorBlock extends Block {
     }
 
     @Override
+    protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                          Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (redstone) {
+            String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+            if (key.equals("access_card") || key.equals("master_key") || key.equals("multitool")) {
+                if (!level.isClientSide()) {
+                    level.playSound(null, pos, SoundEvents.COMPARATOR_CLICK, SoundSource.BLOCKS, 0.8F, 1.6F);
+                    setOpen(level, pos, state, !state.getValue(OPEN));
+                }
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (redstone) {
             // redstone doors ignore hands completely: they only answer to power

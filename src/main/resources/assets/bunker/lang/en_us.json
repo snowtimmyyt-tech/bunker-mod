@@ -596,5 +596,13 @@
   "block.bunker.redstone_hazard_hatch": "Redstone Hazard Hatch (needs redstone)",
   "block.bunker.redstone_obsidian_hatch": "Redstone Obsidian Hatch (needs redstone)",
   "block.bunker.redstone_copper_hatch": "Redstone Copper Hatch (needs redstone)",
-  "block.bunker.redstone_circuit_hatch": "Redstone Circuit Hatch (needs redstone)"
+  "block.bunker.redstone_circuit_hatch": "Redstone Circuit Hatch (needs redstone)",
+  "subtitles.bunker.heartbeat": "Heart pounds",
+  "subtitles.bunker.breath": "Something breathes",
+  "subtitles.bunker.intercom": "Intercom crackles",
+  "subtitles.bunker.drone": "Low drone",
+  "subtitles.bunker.log_1": "Muffled voice",
+  "subtitles.bunker.log_2": "Muffled voice",
+  "subtitles.bunker.log_3": "Muffled voice",
+  "block.bunker.test_subject": "Test Subject"
 }

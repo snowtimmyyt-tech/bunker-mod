@@ -229,6 +229,7 @@ public final class TvScreens {
                         | clamp(g * brightness) << 8 | clamp(b * brightness));
             }
         }
+        if (!picture && screen.url.isEmpty() && screen.ticks % 700 > 695) drawFace(image);
         if (!picture && !screen.url.isEmpty()) {
             String text = screen.problem;
             if (text.isEmpty()) text = screen.video != null ? screen.video.status() : "LOADING";
@@ -236,6 +237,22 @@ public final class TvScreens {
         }
         screen.texture.upload();
         return picture;
+    }
+
+    /** A pale face that flashes up for a few frames in the static. */
+    private static void drawFace(NativeImage image) {
+        int jx = RANDOM.nextInt(5) - 2;
+        for (int y = 0; y < HEIGHT; y++) {
+            for (int x = 0; x < WIDTH; x++) {
+                double fx = (x - 64 - jx) / 24.0, fy = (y - 48) / 33.0;
+                if (fx * fx + fy * fy > 1) continue;
+                int g = 150 + RANDOM.nextInt(40);
+                boolean eye = Math.pow((x - 55 - jx) / 5.0, 2) + Math.pow((y - 40) / 7.0, 2) < 1 || Math.pow((x - 73 - jx) / 5.0, 2) + Math.pow((y - 40) / 7.0, 2) < 1;
+                boolean mouth = x > 56 + jx && x < 72 + jx && y > 62 && y < 66 + (x % 3 == 0 ? 2 : 0);
+                if (eye || mouth) g = 6;
+                image.setPixel(x, y, 0xFF000000 | g << 16 | g << 8 | (g - 8));
+            }
+        }
     }
 
     private static final String GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ";

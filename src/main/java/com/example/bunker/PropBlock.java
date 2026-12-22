@@ -26,7 +26,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** All the creepy props. The kind decides what each one does. */
 public class PropBlock extends Block {
-    public enum Kind { PROP, HOOK, EYES, RADIO, PIPE, VENT, ALARM, GRATE, LOCKER, PHONE, DOLL, CANDLES, FUSE }
+    public enum Kind { PROP, HOOK, EYES, RADIO, PIPE, VENT, ALARM, GRATE, LOCKER, PHONE, DOLL, STALKER, CANDLES, FUSE }
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ON = BooleanProperty.create("on");
@@ -73,7 +73,7 @@ public class PropBlock extends Block {
 
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        if ((kind == Kind.EYES || kind == Kind.DOLL) && !level.isClientSide() && !oldState.is(this)) {
+        if ((kind == Kind.EYES || kind == Kind.DOLL || kind == Kind.STALKER) && !level.isClientSide() && !oldState.is(this)) {
             level.scheduleTick(pos, this, 10);
         }
     }
@@ -126,7 +126,7 @@ public class PropBlock extends Block {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (kind == Kind.DOLL) {
+        if (kind == Kind.DOLL || kind == Kind.STALKER) {
             // turns toward the closest player, but only while they are looking somewhere else
             Player near = level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), 12, false);
             if (near != null) {
@@ -138,6 +138,19 @@ public class PropBlock extends Block {
                 if (looking < 0.2 && toward != state.getValue(FACING)) {
                     level.setBlock(pos, state.setValue(FACING, toward), Block.UPDATE_ALL);
                     play(level, pos, BunkerSounds.WHISPER, 0.3F, 1.6F);
+                }
+                // stalkers also creep one step closer, but only while nobody is looking at them
+                double distance = Math.sqrt(dx * dx + dz * dz);
+                if (kind == Kind.STALKER && looking < 0.15 && distance > 2.5 && distance < 14 && random.nextInt(4) == 0) {
+                    Direction step = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                    BlockPos target = pos.relative(step);
+                    if (level.getBlockState(target).isAir() && !level.getBlockState(target.below()).isAir()) {
+                        level.setBlock(target, state.setValue(FACING, step), Block.UPDATE_ALL);
+                        level.removeBlock(pos, false);
+                        level.scheduleTick(target, this, 10);
+                        play(level, target, BunkerSounds.CREAK_OPEN, 0.25F, 1.5F);
+                        return;
+                    }
                 }
             }
             level.scheduleTick(pos, this, 10);

@@ -40,5 +40,47 @@
   "sounds": [
    "bunker:creak_close"
   ]
+ },
+ "heartbeat": {
+  "subtitle": "subtitles.bunker.heartbeat",
+  "sounds": [
+   "bunker:heartbeat"
+  ]
+ },
+ "breath": {
+  "subtitle": "subtitles.bunker.breath",
+  "sounds": [
+   "bunker:breath"
+  ]
+ },
+ "intercom": {
+  "subtitle": "subtitles.bunker.intercom",
+  "sounds": [
+   "bunker:intercom"
+  ]
+ },
+ "drone": {
+  "subtitle": "subtitles.bunker.drone",
+  "sounds": [
+   "bunker:drone"
+  ]
+ },
+ "log_1": {
+  "subtitle": "subtitles.bunker.log_1",
+  "sounds": [
+   "bunker:log_1"
+  ]
+ },
+ "log_2": {
+  "subtitle": "subtitles.bunker.log_2",
+  "sounds": [
+   "bunker:log_2"
+  ]
+ },
+ "log_3": {
+  "subtitle": "subtitles.bunker.log_3",
+  "sounds": [
+   "bunker:log_3"
+  ]
  }
 }
