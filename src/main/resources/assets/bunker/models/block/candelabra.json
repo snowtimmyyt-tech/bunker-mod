@@ -3,7 +3,8 @@
  "textures": {
   "a": "bunker:block/candelabra_a",
   "b": "bunker:block/candelabra_b",
-  "particle": "bunker:block/candelabra_a"
+  "particle": "bunker:block/candelabra_a",
+  "d": "bunker:block/candelabra_d"
  },
  "elements": [
   {
@@ -195,6 +196,93 @@
     },
     "down": {
      "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    12,
+    7.5
+   ],
+   "to": [
+    4.5,
+    15,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#d"
+    },
+    "south": {
+     "texture": "#d"
+    },
+    "east": {
+     "texture": "#d"
+    },
+    "west": {
+     "texture": "#d"
+    },
+    "up": {
+     "texture": "#d"
+    }
+   }
+  },
+  {
+   "from": [
+    7.5,
+    13,
+    7.5
+   ],
+   "to": [
+    9.0,
+    16,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#d"
+    },
+    "south": {
+     "texture": "#d"
+    },
+    "east": {
+     "texture": "#d"
+    },
+    "west": {
+     "texture": "#d"
+    },
+    "up": {
+     "texture": "#d"
+    }
+   }
+  },
+  {
+   "from": [
+    11.5,
+    12,
+    7.5
+   ],
+   "to": [
+    13.0,
+    15,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#d"
+    },
+    "south": {
+     "texture": "#d"
+    },
+    "east": {
+     "texture": "#d"
+    },
+    "west": {
+     "texture": "#d"
+    },
+    "up": {
+     "texture": "#d"
     }
    }
   }

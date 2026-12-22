@@ -1,7 +1,5 @@
 package com.example.bunker;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -12,9 +10,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Generated: the big content batch (facility, bunker, doors, blood and haunted props). */
 final class BunkerContent {
-    // metal hatches that can be opened by hand (the vanilla iron type only answers to redstone)
-    private static final BlockSetType HAND_METAL = BlockSetTypeBuilder.copyOf(BlockSetType.IRON).canOpenByHand(true)
-            .register(Identifier.fromNamespaceAndPath("bunker", "hand_metal"));
+    // copper trapdoors can be opened by hand and still sound like metal (the iron type only answers to redstone)
+    private static final BlockSetType HAND_METAL = BlockSetType.COPPER;
 
     private BunkerContent() {
     }
