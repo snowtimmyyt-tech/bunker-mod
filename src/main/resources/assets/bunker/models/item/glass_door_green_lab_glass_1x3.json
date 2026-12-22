@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "bunker:item/glass_door_green_lab_glass_1x3"
+ }
+}

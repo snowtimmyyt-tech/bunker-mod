@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "bunker:item/wide_door_thin_8x1"
+ }
+}

@@ -32,36 +32,47 @@ public class WideDoorBlock extends Block {
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final IntegerProperty[] COL = new IntegerProperty[11];     // indexed by width
     public static final IntegerProperty[] ROW = new IntegerProperty[11];     // indexed by height
-    public static final IntegerProperty[] SLIDE = new IntegerProperty[11];   // indexed by height, 0 = shut, 4 * height = open
+    public static final IntegerProperty[] SLIDE4 = new IntegerProperty[11];  // by height: 4 steps per block
+    public static final IntegerProperty[] SLIDE2 = new IntegerProperty[11];  // by height: 2 steps per block (tall doors, fewer block states)
     static {
         for (int n = 1; n <= 10; n++) {
             if (n > 1) {
                 COL[n] = IntegerProperty.create("col", 0, n - 1);
                 ROW[n] = IntegerProperty.create("row", 0, n - 1);
             }
-            SLIDE[n] = IntegerProperty.create("slide", 0, 4 * n);
+            SLIDE4[n] = IntegerProperty.create("slide", 0, 4 * n);
+            SLIDE2[n] = IntegerProperty.create("slide", 0, 2 * n);
         }
     }
 
-    private static final int TICKS_PER_STEP = 4;
     private static int buildingW;
     private static int buildingH;
+    private static int buildingSteps;
+    private static boolean buildingRedstone;
     private final int doorW;
     private final int doorH;
+    private final int steps;
+    private final boolean redstone;
+    private final IntegerProperty slideProp;
 
     private WideDoorBlock(Properties props) {
         super(props);
         this.doorW = buildingW;
         this.doorH = buildingH;
-        BlockState base = stateDefinition.any().setValue(AXIS, Direction.Axis.Z).setValue(OPEN, false).setValue(SLIDE[doorH], 0);
+        this.steps = buildingSteps;
+        this.redstone = buildingRedstone;
+        this.slideProp = steps == 4 ? SLIDE4[doorH] : SLIDE2[doorH];
+        BlockState base = stateDefinition.any().setValue(AXIS, Direction.Axis.Z).setValue(OPEN, false).setValue(slideProp, 0);
         if (doorW > 1) base = base.setValue(COL[doorW], 0);
         if (doorH > 1) base = base.setValue(ROW[doorH], 0);
         registerDefaultState(base);
     }
 
-    public static WideDoorBlock create(int width, int height, Properties props) {
+    public static WideDoorBlock create(int width, int height, int steps, boolean redstone, Properties props) {
         buildingW = width;
         buildingH = height;
+        buildingSteps = steps;
+        buildingRedstone = redstone;
         return new WideDoorBlock(props);
     }
 
@@ -87,7 +98,7 @@ public class WideDoorBlock extends Block {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AXIS, OPEN, SLIDE[buildingH]);
+        builder.add(AXIS, OPEN, buildingSteps == 4 ? SLIDE4[buildingH] : SLIDE2[buildingH]);
         if (buildingW > 1) builder.add(COL[buildingW]);
         if (buildingH > 1) builder.add(ROW[buildingH]);
     }
@@ -95,40 +106,40 @@ public class WideDoorBlock extends Block {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         boolean zAxis = state.getValue(AXIS) == Direction.Axis.Z;
-        int slide = state.getValue(SLIDE[doorH]);
-        int k = row(state) - slide / 4;
+        int slide = state.getValue(slideProp);
+        int k = row(state) - slide / steps;
         if (k >= 0) {
-            int bottom = k == 0 ? (slide % 4) * 4 : 0;
+            int bottom = k == 0 ? (slide % steps) * (16 / steps) : 0;
             return zAxis ? Block.box(0, bottom, 6, 16, 16, 10) : Block.box(6, bottom, 0, 10, 16, 16);
         }
-        if (slide != 4 * doorH || col(state) != 0) return Shapes.empty();
+        if (slide != steps * doorH || col(state) != 0) return Shapes.empty();
         return zAxis ? Block.box(14, 0, 6, 16, 16, 10) : Block.box(6, 0, 14, 10, 16, 16);
     }
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(SLIDE[doorH]) == 4 * doorH ? Shapes.empty() : getShape(state, level, pos, context);
+        return state.getValue(slideProp) == steps * doorH ? Shapes.empty() : getShape(state, level, pos, context);
     }
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(OPEN) && state.getValue(SLIDE[doorH]) == 0 && col(state) == 0 && row(state) == 0) {
+        if (!state.getValue(OPEN) && state.getValue(slideProp) == 0 && col(state) == 0 && row(state) == 0) {
             level.scheduleTick(pos, this, 1);
         }
     }
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        int slide = state.getValue(SLIDE[doorH]);
-        int target = state.getValue(OPEN) ? 4 * doorH : 0;
+        int slide = state.getValue(slideProp);
+        int target = state.getValue(OPEN) ? steps * doorH : 0;
         if (slide != target) {
             int next = slide + Integer.signum(target - slide);
-            forEachPart(level, pos, state, (p, s) -> level.setBlock(p, s.setValue(SLIDE[doorH], next), Block.UPDATE_CLIENTS));
+            forEachPart(level, pos, state, (p, s) -> level.setBlock(p, s.setValue(slideProp, next), Block.UPDATE_CLIENTS));
             if (next == target) {
                 level.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.5F, 0.5F);
             } else {
                 if (next % 2 == 0) level.playSound(null, pos, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.35F, 0.5F);
-                level.scheduleTick(pos, this, TICKS_PER_STEP);
+                level.scheduleTick(pos, this, 16 / steps);
             }
             return;
         }
@@ -157,17 +168,34 @@ public class WideDoorBlock extends Block {
         }
     }
 
+    private void setOpen(Level level, BlockPos pos, BlockState state, boolean open) {
+        forEachPart(level, pos, state, (p, s) -> {
+            level.setBlock(p, s.setValue(OPEN, open), Block.UPDATE_CLIENTS);
+            if (col(s) == 0 && row(s) == 0) level.scheduleTick(p, this, 16 / steps);
+        });
+        level.playSound(null, pos, open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 0.5F);
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide()) {
-            boolean open = !state.getValue(OPEN);
-            forEachPart(level, pos, state, (p, s) -> {
-                level.setBlock(p, s.setValue(OPEN, open), Block.UPDATE_CLIENTS);
-                if (col(s) == 0 && row(s) == 0) level.scheduleTick(p, this, TICKS_PER_STEP);
-            });
-            level.playSound(null, pos, open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 0.5F);
+        if (redstone) {
+            // redstone doors ignore hands completely: they only answer to power
+            if (!level.isClientSide()) level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.4F, 0.6F);
+            return InteractionResult.SUCCESS;
         }
+        if (!level.isClientSide()) setOpen(level, pos, state, !state.getValue(OPEN));
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor,
+                                   net.minecraft.world.level.redstone.Orientation orientation, boolean movedByPiston) {
+        if (!redstone || level.isClientSide()) return;
+        boolean[] powered = {false};
+        forEachPart(level, pos, state, (p, s) -> {
+            if (level.hasNeighborSignal(p)) powered[0] = true;
+        });
+        if (powered[0] != state.getValue(OPEN)) setOpen(level, pos, state, powered[0]);
     }
 
     @Override

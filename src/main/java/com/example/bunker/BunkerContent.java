@@ -16,8 +16,9 @@ final class BunkerContent {
         BunkerMod.item(name, p -> new BlockItem(made, p), new Item.Properties().useBlockDescriptionPrefix());
     }
 
-    private static void door(String name, int w, int h) {
-        Block door = BunkerMod.block(name, p -> WideDoorBlock.create(w, h, p), BlockBehaviour.Properties.of().strength(5.0F, 1200.0F).sound(SoundType.METAL).noOcclusion().randomTicks());
+    private static void door(String name, int w, int h, int steps, boolean redstone, boolean glass) {
+        Block door = BunkerMod.block(name, p -> WideDoorBlock.create(w, h, steps, redstone, p), BlockBehaviour.Properties.of()
+                .strength(5.0F, 1200.0F).sound(glass ? SoundType.GLASS : SoundType.METAL).noOcclusion().randomTicks());
         BunkerMod.item(name, p -> new WideDoorItem(door, w, h, p), new Item.Properties());
     }
 
@@ -96,36 +97,76 @@ final class BunkerContent {
     }
 
     static void registerDoors() {
-        door("wide_door_hatch_1x1", 1, 1);
-        door("wide_door_slit_door_1x8", 1, 8);
-        door("wide_door_crypt_door_1x6", 1, 6);
-        door("wide_door_crawl_slab_6x1", 6, 1);
-        door("wide_door_rust_gate_2x7", 2, 7);
-        door("wide_door_freezer_door_3x7", 3, 7);
-        door("wide_door_warehouse_door_4x7", 4, 7);
-        door("wide_door_bulkhead_5x2", 5, 2);
-        door("wide_door_garage_shutter_6x2", 6, 2);
-        door("wide_door_loading_dock_7x2", 7, 2);
-        door("wide_door_hangar_strip_8x2", 8, 2);
-        door("wide_door_cargo_shutter_8x3", 8, 3);
-        door("wide_door_long_vault_9x3", 9, 3);
-        door("wide_door_corridor_seal_10x2", 10, 2);
-        door("wide_door_riot_shutter_6x3", 6, 3);
-        door("wide_door_blast_gate_7x4", 7, 4);
-        door("wide_door_morgue_door_5x3", 5, 3);
-        door("wide_door_great_hall_gate_9x5", 9, 5);
-        door("wide_door_cellar_door_3x5", 3, 5);
-        door("wide_door_cult_door_2x5", 2, 5);
-        door("wide_door_tower_door_4x9", 4, 9);
-        door("wide_door_needle_door_2x9", 2, 9);
-        door("wide_door_cathedral_gate_5x8", 5, 8);
-        door("wide_door_reactor_door_7x5", 7, 5);
-        door("wide_door_silo_door_3x9", 3, 9);
-        door("wide_door_coffin_door_1x3", 1, 3);
-        door("wide_door_mega_gate_10x4", 10, 4);
-        door("wide_door_boiler_door_4x3", 4, 3);
-        door("wide_door_hangar_gate_8x6", 8, 6);
-        door("wide_door_lab_door_3x4", 3, 4);
+        door("wide_door_hatch_1x1", 1, 1, 4, false, false);
+        door("wide_door_slit_door_1x8", 1, 8, 4, false, false);
+        door("wide_door_crypt_door_1x6", 1, 6, 4, false, false);
+        door("wide_door_crawl_slab_6x1", 6, 1, 4, false, false);
+        door("wide_door_rust_gate_2x7", 2, 7, 4, false, false);
+        door("wide_door_freezer_door_3x7", 3, 7, 4, false, false);
+        door("wide_door_warehouse_door_4x7", 4, 7, 4, false, false);
+        door("wide_door_bulkhead_5x2", 5, 2, 4, false, false);
+        door("wide_door_garage_shutter_6x2", 6, 2, 4, false, false);
+        door("wide_door_loading_dock_7x2", 7, 2, 4, false, false);
+        door("wide_door_hangar_strip_8x2", 8, 2, 4, false, false);
+        door("wide_door_cargo_shutter_8x3", 8, 3, 4, false, false);
+        door("wide_door_long_vault_9x3", 9, 3, 4, false, false);
+        door("wide_door_corridor_seal_10x2", 10, 2, 4, false, false);
+        door("wide_door_riot_shutter_6x3", 6, 3, 4, false, false);
+        door("wide_door_blast_gate_7x4", 7, 4, 4, false, false);
+        door("wide_door_morgue_door_5x3", 5, 3, 4, false, false);
+        door("wide_door_great_hall_gate_9x5", 9, 5, 4, false, false);
+        door("wide_door_cellar_door_3x5", 3, 5, 4, false, false);
+        door("wide_door_cult_door_2x5", 2, 5, 4, false, false);
+        door("wide_door_tower_door_4x9", 4, 9, 4, false, false);
+        door("wide_door_needle_door_2x9", 2, 9, 4, false, false);
+        door("wide_door_cathedral_gate_5x8", 5, 8, 4, false, false);
+        door("wide_door_reactor_door_7x5", 7, 5, 4, false, false);
+        door("wide_door_silo_door_3x9", 3, 9, 4, false, false);
+        door("wide_door_coffin_door_1x3", 1, 3, 4, false, false);
+        door("wide_door_mega_gate_10x4", 10, 4, 4, false, false);
+        door("wide_door_boiler_door_4x3", 4, 3, 4, false, false);
+        door("wide_door_hangar_gate_8x6", 8, 6, 4, false, false);
+        door("wide_door_lab_door_3x4", 3, 4, 4, false, false);
+        door("wide_door_tall_hatch_1x10", 1, 10, 2, false, false);
+        door("wide_door_long_slab_10x1", 10, 1, 4, false, false);
+        door("wide_door_colossus_10x10", 10, 10, 2, false, false);
+        door("wide_door_giant_9x9", 9, 9, 2, false, false);
+        door("wide_door_titan_8x9", 8, 9, 2, false, false);
+        door("wide_door_spire_7x10", 7, 10, 2, false, false);
+        door("wide_door_wide_barn_10x7", 10, 7, 2, false, false);
+        door("wide_door_slab_6x7", 6, 7, 2, false, false);
+        door("wide_door_narrow_tower_5x9", 5, 9, 2, false, false);
+        door("wide_door_monolith_4x10", 4, 10, 2, false, false);
+        door("wide_door_column_3x10", 3, 10, 2, false, false);
+        door("wide_door_needle_2x10", 2, 10, 2, false, false);
+        door("wide_door_low_wide_9x2", 9, 2, 4, false, false);
+        door("wide_door_dock_10x3", 10, 3, 4, false, false);
+        door("wide_door_thin_7x1", 7, 1, 4, false, false);
+        door("wide_door_thin_8x1", 8, 1, 4, false, false);
+        door("wide_door_block_5x4", 5, 4, 4, false, false);
+        door("wide_door_plate_6x5", 6, 5, 4, false, false);
+        door("wide_door_hall_7x6", 7, 6, 2, false, false);
+        door("wide_door_closet_2x3", 2, 3, 4, false, false);
+        door("glass_door_bloody_observation_5x2", 5, 2, 4, false, true);
+        door("glass_door_handprint_glass_4x3", 4, 3, 4, false, true);
+        door("glass_door_cracked_glass_6x3", 6, 3, 4, false, true);
+        door("glass_door_frosted_cryo_glass_3x4", 3, 4, 4, false, true);
+        door("glass_door_bullet_glass_7x3", 7, 3, 4, false, true);
+        door("glass_door_dripping_glass_2x4", 2, 4, 4, false, true);
+        door("glass_door_fogged_glass_8x4", 8, 4, 4, false, true);
+        door("glass_door_smoked_glass_9x3", 9, 3, 4, false, true);
+        door("glass_door_splattered_glass_10x3", 10, 3, 4, false, true);
+        door("glass_door_green_lab_glass_1x3", 1, 3, 4, false, true);
+        door("redstone_door_iron_2x3", 2, 3, 4, true, false);
+        door("redstone_door_deepslate_3x3", 3, 3, 4, true, false);
+        door("redstone_door_copper_4x4", 4, 4, 4, true, false);
+        door("redstone_door_gold_5x5", 5, 5, 4, true, false);
+        door("redstone_door_obsidian_3x5", 3, 5, 4, true, false);
+        door("redstone_door_lab_6x4", 6, 4, 4, true, false);
+        door("redstone_door_rusted_2x2", 2, 2, 4, true, false);
+        door("redstone_door_hazard_4x6", 4, 6, 2, true, false);
+        door("redstone_door_bars_7x3", 7, 3, 4, true, false);
+        door("redstone_door_mesh_1x3", 1, 3, 4, true, false);
     }
 
     static void registerHaunt() {

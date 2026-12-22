@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "bunker:wide_door_long_slab_10x1"
+    }
+   ]
+  }
+ ]
+}
