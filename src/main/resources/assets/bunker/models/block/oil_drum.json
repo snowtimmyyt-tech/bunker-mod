@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "bunker:block/oil_drum_top",
+  "side": "bunker:block/oil_drum"
+ }
+}

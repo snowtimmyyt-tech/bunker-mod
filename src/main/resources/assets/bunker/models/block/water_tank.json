@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "bunker:block/water_tank_top",
+  "side": "bunker:block/water_tank"
+ }
+}

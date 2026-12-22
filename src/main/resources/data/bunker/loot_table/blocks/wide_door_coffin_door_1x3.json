@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "bunker:wide_door_coffin_door_1x3"
+    }
+   ]
+  }
+ ]
+}

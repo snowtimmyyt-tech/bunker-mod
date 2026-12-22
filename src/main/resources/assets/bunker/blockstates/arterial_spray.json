@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "bunker:block/arterial_spray"
+  },
+  "facing=down": {
+   "model": "bunker:block/arterial_spray",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "bunker:block/arterial_spray",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/arterial_spray",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/arterial_spray",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "bunker:block/arterial_spray",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

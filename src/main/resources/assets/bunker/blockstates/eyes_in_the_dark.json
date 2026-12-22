@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "bunker:block/eyes_in_the_dark"
+  },
+  "facing=down": {
+   "model": "bunker:block/eyes_in_the_dark",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "bunker:block/eyes_in_the_dark",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/eyes_in_the_dark",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/eyes_in_the_dark",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "bunker:block/eyes_in_the_dark",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

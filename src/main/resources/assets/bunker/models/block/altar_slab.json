@@ -1,0 +1,42 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "bunker:block/altar_slab_a",
+  "b": "bunker:block/altar_slab_b",
+  "particle": "bunker:block/altar_slab_a"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    9,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a"
+    },
+    "south": {
+     "texture": "#a"
+    },
+    "east": {
+     "texture": "#a"
+    },
+    "west": {
+     "texture": "#a"
+    },
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#a"
+    }
+   }
+  }
+ ]
+}

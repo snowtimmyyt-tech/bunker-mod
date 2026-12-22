@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "bunker:block/writing_dont_look"
+  },
+  "facing=down": {
+   "model": "bunker:block/writing_dont_look",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "bunker:block/writing_dont_look",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/writing_dont_look",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/writing_dont_look",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "bunker:block/writing_dont_look",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

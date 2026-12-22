@@ -1,0 +1,41 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "t": "bunker:block/wall_crack_large",
+  "particle": "bunker:block/wall_crack_large"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.1,
+    0
+   ],
+   "to": [
+    16,
+    0.1,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

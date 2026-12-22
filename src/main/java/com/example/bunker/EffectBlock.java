@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** A facility block that throws particles or sounds while someone is nearby. NONE is just a plain block. */
 public class EffectBlock extends Block {
-    public enum Kind { NONE, ALARM, VENT, GENERATOR, COOLANT, BARREL, SHOWER, RELAY }
+    public enum Kind { NONE, ALARM, VENT, GENERATOR, COOLANT, BARREL, SHOWER, RELAY, SPARK, BUBBLE, FURNACE, CRIMSON }
 
     private final Kind kind;
 
@@ -41,6 +41,24 @@ public class EffectBlock extends Block {
             }
             case SHOWER -> {
                 level.addParticle(ParticleTypes.DRIPPING_DRIPSTONE_WATER, pos.getX() + 0.5, pos.getY() - 0.05, pos.getZ() + 0.5, 0, 0, 0);
+            }
+            case SPARK -> {
+                if (random.nextInt(9) == 0) {
+                    level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y - 0.5, z, random.nextDouble() - 0.5, 0.1, random.nextDouble() - 0.5);
+                    level.playLocalSound(x, y, z, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.1F, 2.0F, false);
+                }
+            }
+            case BUBBLE -> {
+                if (random.nextInt(3) == 0) level.addParticle(ParticleTypes.BUBBLE, x, y, z, 0, 0.04, 0);
+            }
+            case FURNACE -> {
+                if (random.nextInt(4) == 0) {
+                    level.addParticle(ParticleTypes.SMOKE, x, y, z, 0, 0.04, 0);
+                    level.addParticle(ParticleTypes.FLAME, x, y - 0.3, z, 0, 0.01, 0);
+                }
+            }
+            case CRIMSON -> {
+                if (random.nextInt(5) == 0) level.addParticle(ParticleTypes.CRIMSON_SPORE, x, y, z, 0, 0.01, 0);
             }
             case RELAY -> {
                 if (random.nextInt(8) == 0) level.addParticle(ParticleTypes.END_ROD, x, y, z, 0, 0.05, 0);

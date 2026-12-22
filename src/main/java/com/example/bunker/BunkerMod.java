@@ -128,6 +128,7 @@ public class BunkerMod implements ModInitializer {
         glowProp("restraint_chair", PropBlock.Kind.PROP, true, 0, 3, 0, 3, 13, 16, 13);
         glowProp("fuse_box", PropBlock.Kind.FUSE, false, 0, 3, 3, 13, 13, 14, 16);
 
+        int screensStart = ITEMS.size();
         List<Block> televisionBlocks = new ArrayList<>();
         Block tv = registerTelevision("old_tv", false, 0);
         televisionBlocks.add(tv);
@@ -154,12 +155,25 @@ public class BunkerMod implements ModInitializer {
                 FabricBlockEntityTypeBuilder.create(RadioBlockEntity::new, radioBlocks.toArray(Block[]::new)).build());
         RadioCommand.register();
 
+        int facilityStart = ITEMS.size();
+        BunkerContent.registerFacility();
+        int doorStart = ITEMS.size();
+        BunkerContent.registerDoors();
+        int hauntStart = ITEMS.size();
+        BunkerContent.registerHaunt();
+        int contentEnd = ITEMS.size();
+
         Item horrorIcon = ITEMS.get(firstHorror);
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker_horrors"), FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.bunker_horrors"))
                 .icon(() -> new ItemStack(horrorIcon))
-                .displayItems((params, output) -> ITEMS.subList(firstHorror, ITEMS.size()).forEach(output::accept))
+                .displayItems((params, output) -> ITEMS.subList(firstHorror, screensStart).forEach(output::accept))
                 .build());
+
+        tab("bunker_screens", screensStart, facilityStart);
+        tab("bunker_facility", facilityStart, doorStart);
+        tab("bunker_doors", doorStart, hauntStart);
+        tab("bunker_haunt", hauntStart, contentEnd);
 
         Item icon = BuiltInRegistries.ITEM.getValue(id("bunker_door_3x3"));
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker"), FabricCreativeModeTab.builder()
@@ -169,7 +183,16 @@ public class BunkerMod implements ModInitializer {
                 .build());
     }
 
-    private static void facility(String name, int light, EffectBlock.Kind kind) {
+    private static void tab(String name, int from, int to) {
+        Item icon = ITEMS.get(from);
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id(name), FabricCreativeModeTab.builder()
+                .title(Component.translatable("itemGroup." + name))
+                .icon(() -> new ItemStack(icon))
+                .displayItems((params, output) -> ITEMS.subList(from, to).forEach(output::accept))
+                .build());
+    }
+
+    static void facility(String name, int light, EffectBlock.Kind kind) {
         Block made = block(name, p -> new EffectBlock(kind, p), BlockBehaviour.Properties.of()
                 .strength(2.5F).sound(SoundType.METAL).lightLevel(state -> light));
         item(name, p -> new BlockItem(made, p), new Item.Properties().useBlockDescriptionPrefix());
@@ -183,7 +206,7 @@ public class BunkerMod implements ModInitializer {
         return tv;
     }
 
-    private static void structure(String name, Function<BlockBehaviour.Properties, Block> factory, boolean seeThrough) {
+    static void structure(String name, Function<BlockBehaviour.Properties, Block> factory, boolean seeThrough) {
         BlockBehaviour.Properties props = BlockBehaviour.Properties.of().strength(3.0F, 6.0F).sound(SoundType.STONE);
         Block made = block(name, factory, seeThrough ? props.noOcclusion() : props);
         item(name, p -> new BlockItem(made, p), new Item.Properties().useBlockDescriptionPrefix());
@@ -193,13 +216,13 @@ public class BunkerMod implements ModInitializer {
         item(name, Item::new, new Item.Properties().humanoidArmor(KillerArmor.MATERIAL, type));
     }
 
-    private static void glowProp(String name, PropBlock.Kind kind, boolean solid, int light, double... box) {
+    static void glowProp(String name, PropBlock.Kind kind, boolean solid, int light, double... box) {
         Block prop = block(name, p -> new PropBlock(kind, box, solid, p), BlockBehaviour.Properties.of()
                 .strength(0.5F).sound(SoundType.METAL).noOcclusion().randomTicks().lightLevel(state -> light));
         item(name, p -> new BlockItem(prop, p), new Item.Properties().useBlockDescriptionPrefix());
     }
 
-    private static void prop(String name, PropBlock.Kind kind, boolean solid, double... box) {
+    static void prop(String name, PropBlock.Kind kind, boolean solid, double... box) {
         Block prop = block(name, p -> new PropBlock(kind, box, solid, p), BlockBehaviour.Properties.of()
                 .strength(0.5F).sound(SoundType.METAL).noOcclusion().randomTicks());
         item(name, p -> new BlockItem(prop, p), new Item.Properties().useBlockDescriptionPrefix());
@@ -212,23 +235,23 @@ public class BunkerMod implements ModInitializer {
         item(name, p -> new BlockItem(lamp, p), new Item.Properties().useBlockDescriptionPrefix());
     }
 
-    private static void blood(String name) {
+    static void blood(String name) {
         Block stain = block(name, BloodBlock::new, BlockBehaviour.Properties.of()
                 .instabreak().noCollision().noOcclusion().sound(SoundType.SLIME_BLOCK));
         item(name, p -> new BlockItem(stain, p), new Item.Properties().useBlockDescriptionPrefix());
     }
 
-    private static Identifier id(String name) {
+    static Identifier id(String name) {
         return Identifier.fromNamespaceAndPath("bunker", name);
     }
 
-    private static Block block(String name, Function<BlockBehaviour.Properties, Block> factory,
+    static Block block(String name, Function<BlockBehaviour.Properties, Block> factory,
                                BlockBehaviour.Properties props) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id(name));
         return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(props.setId(key)));
     }
 
-    private static void item(String name, Function<Item.Properties, Item> factory, Item.Properties props) {
+    static void item(String name, Function<Item.Properties, Item> factory, Item.Properties props) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id(name));
         ITEMS.add(Registry.register(BuiltInRegistries.ITEM, key, factory.apply(props.setId(key))));
     }

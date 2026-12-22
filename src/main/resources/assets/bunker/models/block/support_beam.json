@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "bunker:block/support_beam_top",
+  "side": "bunker:block/support_beam"
+ }
+}
