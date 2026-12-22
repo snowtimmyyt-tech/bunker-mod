@@ -1,13 +1,21 @@
 package com.example.bunker;
 
+import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Generated: the big content batch (facility, bunker, doors, blood and haunted props). */
 final class BunkerContent {
+    // metal hatches that can be opened by hand (the vanilla iron type only answers to redstone)
+    private static final BlockSetType HAND_METAL = BlockSetTypeBuilder.copyOf(BlockSetType.IRON).canOpenByHand(true)
+            .register(Identifier.fromNamespaceAndPath("bunker", "hand_metal"));
+
     private BunkerContent() {
     }
 
@@ -20,6 +28,11 @@ final class BunkerContent {
         Block door = BunkerMod.block(name, p -> WideDoorBlock.create(w, h, steps, redstone, p), BlockBehaviour.Properties.of()
                 .strength(5.0F, 1200.0F).sound(glass ? SoundType.GLASS : SoundType.METAL).noOcclusion().randomTicks());
         BunkerMod.item(name, p -> new WideDoorItem(door, w, h, p), new Item.Properties());
+    }
+
+    private static void trap(String name, BlockSetType type, SoundType sound) {
+        Block made = BunkerMod.block(name, p -> new TrapDoorBlock(type, p), BlockBehaviour.Properties.of().strength(3.0F).sound(sound).noOcclusion());
+        BunkerMod.item(name, p -> new BlockItem(made, p), new Item.Properties().useBlockDescriptionPrefix());
     }
 
     static void registerFacility() {
@@ -167,6 +180,38 @@ final class BunkerContent {
         door("redstone_door_hazard_4x6", 4, 6, 2, true, false);
         door("redstone_door_bars_7x3", 7, 3, 4, true, false);
         door("redstone_door_mesh_1x3", 1, 3, 4, true, false);
+        trap("rusty_hatch", HAND_METAL, SoundType.METAL);
+        trap("bloody_hatch", HAND_METAL, SoundType.METAL);
+        trap("hazard_hatch", HAND_METAL, SoundType.METAL);
+        trap("grate_hatch", HAND_METAL, SoundType.METAL);
+        trap("vent_hatch", HAND_METAL, SoundType.METAL);
+        trap("biohazard_hatch", HAND_METAL, SoundType.METAL);
+        trap("radiation_hatch", HAND_METAL, SoundType.METAL);
+        trap("riveted_hatch", HAND_METAL, SoundType.METAL);
+        trap("sewer_cover", HAND_METAL, SoundType.METAL);
+        trap("blast_hatch", HAND_METAL, SoundType.METAL);
+        trap("lab_hatch", HAND_METAL, SoundType.METAL);
+        trap("shelter_hatch", HAND_METAL, SoundType.METAL);
+        trap("cellar_trapdoor", BlockSetType.OAK, SoundType.WOOD);
+        trap("rotten_trapdoor", BlockSetType.OAK, SoundType.WOOD);
+        trap("coffin_hatch", BlockSetType.OAK, SoundType.WOOD);
+        trap("bloody_plank_hatch", BlockSetType.OAK, SoundType.WOOD);
+        trap("barricaded_hatch", BlockSetType.OAK, SoundType.WOOD);
+        trap("crypt_hatch", BlockSetType.OAK, SoundType.WOOD);
+        trap("bone_hatch", BlockSetType.OAK, SoundType.WOOD);
+        trap("flesh_hatch", BlockSetType.OAK, SoundType.WOOD);
+        trap("glass_hatch", HAND_METAL, SoundType.GLASS);
+        trap("bloody_glass_hatch", HAND_METAL, SoundType.GLASS);
+        trap("cracked_glass_hatch", HAND_METAL, SoundType.GLASS);
+        trap("frosted_glass_hatch", HAND_METAL, SoundType.GLASS);
+        trap("redstone_iron_hatch", BlockSetType.IRON, SoundType.METAL);
+        trap("redstone_deepslate_hatch", BlockSetType.IRON, SoundType.METAL);
+        trap("redstone_gold_hatch", BlockSetType.IRON, SoundType.METAL);
+        trap("redstone_lab_hatch", BlockSetType.IRON, SoundType.METAL);
+        trap("redstone_hazard_hatch", BlockSetType.IRON, SoundType.METAL);
+        trap("redstone_obsidian_hatch", BlockSetType.IRON, SoundType.METAL);
+        trap("redstone_copper_hatch", BlockSetType.IRON, SoundType.METAL);
+        trap("redstone_circuit_hatch", BlockSetType.IRON, SoundType.METAL);
     }
 
     static void registerHaunt() {
