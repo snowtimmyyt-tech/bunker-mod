@@ -25,7 +25,7 @@ public class EmergencyRadioItem extends Item {
                 default -> BunkerSounds.LOGS[random.nextInt(BunkerSounds.LOGS.length)];
             };
             level.playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, 1.0F, 1.0F);
-            player.displayClientMessage(Component.literal("...scanning... signal lost"), true);
+            if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.literal("...scanning... signal lost"), true);
             if (random.nextInt(4) == 0 && player instanceof ServerPlayer serverPlayer) HauntDirector.fireRandom(serverPlayer);
         }
         return InteractionResult.SUCCESS;

@@ -15,7 +15,7 @@ public class SignalTesterItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         if (!context.getLevel().isClientSide() && context.getPlayer() != null) {
             int signal = context.getLevel().getBestNeighborSignal(context.getClickedPos());
-            context.getPlayer().displayClientMessage(Component.literal(signal > 0 ? "Signal strength " + signal : "No signal"), true);
+            if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer sp) sp.sendSystemMessage(Component.literal(signal > 0 ? "Signal strength " + signal : "No signal"), true);
         }
         return InteractionResult.SUCCESS;
     }
