@@ -1,104 +1,168 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "a": "bunker:block/bone_pile_a",
-  "k": "bunker:block/bone_pile_k",
-  "particle": "bunker:block/bone_pile_a"
+  "bone": "bunker:block/bone",
+  "skull": "bunker:block/skull",
+  "particle": "bunker:block/bone"
  },
  "elements": [
   {
    "from": [
-    2,
+    1,
     0,
     2
    ],
    "to": [
-    14,
-    3,
-    14
+    12,
+    2,
+    4
    ],
    "faces": {
     "north": {
-     "texture": "#a"
+     "texture": "#bone"
     },
     "south": {
-     "texture": "#a"
+     "texture": "#bone"
     },
     "east": {
-     "texture": "#a"
+     "texture": "#bone"
     },
     "west": {
-     "texture": "#a"
+     "texture": "#bone"
     },
     "up": {
-     "texture": "#a"
+     "texture": "#bone"
     },
     "down": {
-     "texture": "#a"
+     "texture": "#bone"
     }
    }
   },
   {
    "from": [
     4,
-    3,
-    4
+    0,
+    10
    ],
    "to": [
-    11,
-    5,
-    11
+    15,
+    2,
+    12
    ],
    "faces": {
     "north": {
-     "texture": "#a"
+     "texture": "#bone"
     },
     "south": {
-     "texture": "#a"
+     "texture": "#bone"
     },
     "east": {
-     "texture": "#a"
+     "texture": "#bone"
     },
     "west": {
-     "texture": "#a"
+     "texture": "#bone"
     },
     "up": {
-     "texture": "#a"
+     "texture": "#bone"
     },
     "down": {
-     "texture": "#a"
+     "texture": "#bone"
     }
    }
   },
   {
    "from": [
-    6,
-    5,
-    6
+    11,
+    2,
+    3
    ],
    "to": [
-    9,
-    8,
-    9
+    13,
+    4,
+    13
    ],
    "faces": {
     "north": {
-     "texture": "#k"
+     "texture": "#bone"
     },
     "south": {
-     "texture": "#k"
+     "texture": "#bone"
     },
     "east": {
-     "texture": "#k"
+     "texture": "#bone"
     },
     "west": {
-     "texture": "#k"
+     "texture": "#bone"
     },
     "up": {
-     "texture": "#k"
+     "texture": "#bone"
     },
     "down": {
-     "texture": "#k"
+     "texture": "#bone"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    6
+   ],
+   "to": [
+    4,
+    2,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone"
+    },
+    "south": {
+     "texture": "#bone"
+    },
+    "east": {
+     "texture": "#bone"
+    },
+    "west": {
+     "texture": "#bone"
+    },
+    "up": {
+     "texture": "#bone"
+    },
+    "down": {
+     "texture": "#bone"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0,
+    4
+   ],
+   "to": [
+    11,
+    6,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#skull"
+    },
+    "south": {
+     "texture": "#bone"
+    },
+    "east": {
+     "texture": "#bone"
+    },
+    "west": {
+     "texture": "#bone"
+    },
+    "up": {
+     "texture": "#bone"
+    },
+    "down": {
+     "texture": "#bone"
     }
    }
   }

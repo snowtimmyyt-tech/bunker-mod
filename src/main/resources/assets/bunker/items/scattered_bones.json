@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "bunker:item/scattered_bones"
+  "model": "bunker:block/scattered_bones"
  }
 }

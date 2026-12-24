@@ -1,30 +1,64 @@
 {
  "variants": {
-  "facing=up": {
+  "facing=north,lit=true,on=true": {
    "model": "bunker:block/tally_marks"
   },
-  "facing=down": {
-   "model": "bunker:block/tally_marks",
-   "x": 180
+  "facing=north,lit=false,on=true": {
+   "model": "bunker:block/tally_marks"
   },
-  "facing=north": {
-   "model": "bunker:block/tally_marks",
-   "x": 90
+  "facing=north,lit=true,on=false": {
+   "model": "bunker:block/tally_marks"
   },
-  "facing=south": {
+  "facing=north,lit=false,on=false": {
+   "model": "bunker:block/tally_marks"
+  },
+  "facing=east,lit=true,on=true": {
    "model": "bunker:block/tally_marks",
-   "x": 90,
+   "y": 90
+  },
+  "facing=east,lit=false,on=true": {
+   "model": "bunker:block/tally_marks",
+   "y": 90
+  },
+  "facing=east,lit=true,on=false": {
+   "model": "bunker:block/tally_marks",
+   "y": 90
+  },
+  "facing=east,lit=false,on=false": {
+   "model": "bunker:block/tally_marks",
+   "y": 90
+  },
+  "facing=south,lit=true,on=true": {
+   "model": "bunker:block/tally_marks",
    "y": 180
   },
-  "facing=west": {
+  "facing=south,lit=false,on=true": {
    "model": "bunker:block/tally_marks",
-   "x": 90,
+   "y": 180
+  },
+  "facing=south,lit=true,on=false": {
+   "model": "bunker:block/tally_marks",
+   "y": 180
+  },
+  "facing=south,lit=false,on=false": {
+   "model": "bunker:block/tally_marks",
+   "y": 180
+  },
+  "facing=west,lit=true,on=true": {
+   "model": "bunker:block/tally_marks",
    "y": 270
   },
-  "facing=east": {
+  "facing=west,lit=false,on=true": {
    "model": "bunker:block/tally_marks",
-   "x": 90,
-   "y": 90
+   "y": 270
+  },
+  "facing=west,lit=true,on=false": {
+   "model": "bunker:block/tally_marks",
+   "y": 270
+  },
+  "facing=west,lit=false,on=false": {
+   "model": "bunker:block/tally_marks",
+   "y": 270
   }
  }
 }

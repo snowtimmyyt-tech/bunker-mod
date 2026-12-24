@@ -264,6 +264,8 @@
   "bunker:vein_floor",
   "bunker:iv_drip_stand",
   "bunker:creeping_mold_patch",
-  "bunker:corner_cobwebs"
+  "bunker:corner_cobwebs",
+  "bunker:scattered_bones",
+  "bunker:wall_tally_marks"
  ]
 }
