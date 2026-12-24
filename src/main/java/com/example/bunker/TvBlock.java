@@ -26,8 +26,15 @@ public class TvBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ON = BooleanProperty.create("on");
 
+    public final float scale;
+
     public TvBlock(Properties props) {
+        this(1.0F, props);
+    }
+
+    public TvBlock(float scale, Properties props) {
         super(props);
+        this.scale = scale;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ON, false));
     }
 
@@ -48,8 +55,8 @@ public class TvBlock extends Block implements EntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(FACING).getAxis() == Direction.Axis.Z
-                ? Block.box(1, 0, 2, 15, 12, 14) : Block.box(2, 0, 1, 14, 12, 15);
+        boolean z = state.getValue(FACING).getAxis() == Direction.Axis.Z;
+        return BunkerShapes.scaled(z ? new double[]{1, 0, 2, 15, 12, 14} : new double[]{2, 0, 1, 14, 12, 15}, scale);
     }
 
     @Override

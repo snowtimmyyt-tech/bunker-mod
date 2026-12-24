@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bunker:block/wall_gas_mask"
+  },
+  "facing=east": {
+   "model": "bunker:block/wall_gas_mask",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/wall_gas_mask",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/wall_gas_mask",
+   "y": 270
+  }
+ }
+}

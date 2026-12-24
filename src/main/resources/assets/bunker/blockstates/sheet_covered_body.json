@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bunker:block/sheet_covered_body"
+  },
+  "facing=east": {
+   "model": "bunker:block/sheet_covered_body",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/sheet_covered_body",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/sheet_covered_body",
+   "y": 270
+  }
+ }
+}

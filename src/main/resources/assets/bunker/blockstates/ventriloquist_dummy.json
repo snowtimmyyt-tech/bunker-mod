@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bunker:block/ventriloquist_dummy"
+  },
+  "facing=east": {
+   "model": "bunker:block/ventriloquist_dummy",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/ventriloquist_dummy",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/ventriloquist_dummy",
+   "y": 270
+  }
+ }
+}

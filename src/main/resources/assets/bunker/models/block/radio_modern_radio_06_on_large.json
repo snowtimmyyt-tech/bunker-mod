@@ -1,0 +1,335 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "case": "bunker:block/radio_modern_radio_06_case",
+  "trim": "bunker:block/radio_trim",
+  "front": "bunker:block/radio_modern_radio_06_on",
+  "particle": "bunker:block/radio_modern_radio_06_case"
+ },
+ "elements": [
+  {
+   "from": [
+    -2.5,
+    0.0,
+    3.5
+   ],
+   "to": [
+    18.5,
+    10.5,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#front",
+     "uv": [
+      0,
+      0,
+      14,
+      7
+     ]
+    },
+    "south": {
+     "texture": "#case",
+     "uv": [
+      1,
+      9,
+      15,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#case",
+     "uv": [
+      5,
+      9,
+      11,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#case",
+     "uv": [
+      5,
+      9,
+      11,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#case",
+     "uv": [
+      1,
+      5,
+      15,
+      11
+     ]
+    },
+    "down": {
+     "texture": "#case",
+     "uv": [
+      1,
+      5,
+      15,
+      11
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    10.5,
+    6.5
+   ],
+   "to": [
+    2.0,
+    13.5,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#trim",
+     "uv": [
+      12,
+      7,
+      13,
+      9
+     ]
+    },
+    "south": {
+     "texture": "#trim",
+     "uv": [
+      3,
+      7,
+      4,
+      9
+     ]
+    },
+    "east": {
+     "texture": "#trim",
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ]
+    },
+    "west": {
+     "texture": "#trim",
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ]
+    },
+    "up": {
+     "texture": "#trim",
+     "uv": [
+      3,
+      7,
+      4,
+      9
+     ]
+    },
+    "down": {
+     "texture": "#trim",
+     "uv": [
+      3,
+      7,
+      4,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.0,
+    10.5,
+    6.5
+   ],
+   "to": [
+    15.5,
+    13.5,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#trim",
+     "uv": [
+      3,
+      7,
+      4,
+      9
+     ]
+    },
+    "south": {
+     "texture": "#trim",
+     "uv": [
+      12,
+      7,
+      13,
+      9
+     ]
+    },
+    "east": {
+     "texture": "#trim",
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ]
+    },
+    "west": {
+     "texture": "#trim",
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ]
+    },
+    "up": {
+     "texture": "#trim",
+     "uv": [
+      12,
+      7,
+      13,
+      9
+     ]
+    },
+    "down": {
+     "texture": "#trim",
+     "uv": [
+      12,
+      7,
+      13,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    13.5,
+    6.5
+   ],
+   "to": [
+    15.5,
+    15.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#trim",
+     "uv": [
+      3,
+      6,
+      13,
+      7
+     ]
+    },
+    "south": {
+     "texture": "#trim",
+     "uv": [
+      3,
+      6,
+      13,
+      7
+     ]
+    },
+    "east": {
+     "texture": "#trim",
+     "uv": [
+      7,
+      6,
+      9,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#trim",
+     "uv": [
+      7,
+      6,
+      9,
+      7
+     ]
+    },
+    "up": {
+     "texture": "#trim",
+     "uv": [
+      3,
+      7,
+      13,
+      9
+     ]
+    },
+    "down": {
+     "texture": "#trim",
+     "uv": [
+      3,
+      7,
+      13,
+      9
+     ]
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "scale": [
+    0.4167,
+    0.4167,
+    0.4167
+   ]
+  },
+  "ground": {
+   "scale": [
+    0.1667,
+    0.1667,
+    0.1667
+   ]
+  },
+  "fixed": {
+   "scale": [
+    0.3333,
+    0.3333,
+    0.3333
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "scale": [
+    0.2667,
+    0.2667,
+    0.2667
+   ]
+  }
+ }
+}

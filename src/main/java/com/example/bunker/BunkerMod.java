@@ -143,9 +143,6 @@ public class BunkerMod implements ModInitializer {
         // 25 additional vintage CRT/VCR combinations and 25 modern flat-screen/VCR combinations.
         for (int i = 1; i <= 25; i++) televisionBlocks.add(registerTelevision("vintage_tv_" + String.format("%02d", i), false, i));
         for (int i = 1; i <= 25; i++) televisionBlocks.add(registerTelevision("modern_tv_" + String.format("%02d", i), true, i));
-        tvEntity = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("old_tv"),
-                FabricBlockEntityTypeBuilder.create(TvBlockEntity::new, televisionBlocks.toArray(Block[]::new)).build());
-        TvCommand.register();
 
         List<Block> radioBlocks = new ArrayList<>();
         List<String> radioNames = new ArrayList<>(List.of("old_radio", "cathedral_radio", "transistor_radio", "military_radio", "boombox"));
@@ -159,6 +156,34 @@ public class BunkerMod implements ModInitializer {
             item(radioName, p -> new BlockItem(radio, p), new Item.Properties().useBlockDescriptionPrefix());
             radioBlocks.add(radio);
         }
+        // Size variants (mini 0.5, large 1.5, giant 2.0) of every TV and radio.
+        int sizesStart = ITEMS.size();
+        String[] sizeNames = {"mini", "large", "giant"};
+        float[] sizeScales = {0.5F, 1.5F, 2.0F};
+        List<String> tvNames = new ArrayList<>(List.of("old_tv"));
+        for (int i = 1; i <= 25; i++) tvNames.add("vintage_tv_" + String.format("%02d", i));
+        for (int i = 1; i <= 25; i++) tvNames.add("modern_tv_" + String.format("%02d", i));
+        for (String base : tvNames) {
+            for (int k = 0; k < 3; k++) {
+                televisionBlocks.add(registerTelevision(base + "_" + sizeNames[k], base.startsWith("modern_"), sizeScales[k]));
+            }
+        }
+        for (String base : radioNames) {
+            boolean modernRadio = base.startsWith("modern_") || base.equals("boombox");
+            for (int k = 0; k < 3; k++) {
+                final float scale = sizeScales[k];
+                String sizeName = base + "_" + sizeNames[k];
+                Block radio = block(sizeName, p -> new RadioBlock(modernRadio, scale, p), BlockBehaviour.Properties.of()
+                        .strength(1.0F).sound(SoundType.WOOD).noOcclusion()
+                        .lightLevel(state -> state.getValue(RadioBlock.ON) ? 3 : 0));
+                item(sizeName, p -> new BlockItem(radio, p), new Item.Properties().useBlockDescriptionPrefix());
+                radioBlocks.add(radio);
+            }
+        }
+        int sizesEnd = ITEMS.size();
+        tvEntity = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("old_tv"),
+                FabricBlockEntityTypeBuilder.create(TvBlockEntity::new, televisionBlocks.toArray(Block[]::new)).build());
+        TvCommand.register();
         radioEntity = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id("old_radio"),
                 FabricBlockEntityTypeBuilder.create(RadioBlockEntity::new, radioBlocks.toArray(Block[]::new)).build());
         RadioCommand.register();
@@ -169,7 +194,12 @@ public class BunkerMod implements ModInitializer {
         BunkerContent.registerDoors();
         int hauntStart = ITEMS.size();
         BunkerContent.registerHaunt();
+        BunkerContent.registerHaunt2();
         int contentEnd = ITEMS.size();
+        int audioStart = ITEMS.size();
+        SpeakerContent.register();
+        item("speaker_connector", SpeakerConnectorItem::new, new Item.Properties().stacksTo(1));
+        int audioEnd = ITEMS.size();
 
         Item horrorIcon = ITEMS.get(firstHorror);
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker_horrors"), FabricCreativeModeTab.builder()
@@ -178,10 +208,12 @@ public class BunkerMod implements ModInitializer {
                 .displayItems((params, output) -> ITEMS.subList(firstHorror, screensStart).forEach(output::accept))
                 .build());
 
-        tab("bunker_screens", screensStart, facilityStart);
+        tab("bunker_screens", screensStart, sizesStart);
+        tab("bunker_sizes", sizesStart, facilityStart);
         tab("bunker_facility", facilityStart, doorStart);
         tab("bunker_doors", doorStart, hauntStart);
         tab("bunker_haunt", hauntStart, contentEnd);
+        tab("bunker_audio", audioStart, audioEnd);
 
         Item icon = BuiltInRegistries.ITEM.getValue(id("bunker_door_3x3"));
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("bunker"), FabricCreativeModeTab.builder()
@@ -207,7 +239,11 @@ public class BunkerMod implements ModInitializer {
     }
 
     private static Block registerTelevision(String name, boolean modern, int style) {
-        Block tv = block(name, TvBlock::new, BlockBehaviour.Properties.of()
+        return registerTelevision(name, modern, 1.0F);
+    }
+
+    private static Block registerTelevision(String name, boolean modern, float scale) {
+        Block tv = block(name, p -> new TvBlock(scale, p), BlockBehaviour.Properties.of()
                 .strength(1.5F).sound(modern ? SoundType.METAL : SoundType.WOOD).noOcclusion()
                 .lightLevel(state -> state.getValue(TvBlock.ON) ? 7 : 0));
         item(name, p -> new BlockItem(tv, p), new Item.Properties().useBlockDescriptionPrefix());

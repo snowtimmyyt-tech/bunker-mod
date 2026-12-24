@@ -306,4 +306,53 @@ final class BunkerContent {
         BunkerMod.glowProp("fog_machine", PropBlock.Kind.VENT, true, 0, 2, 0, 4, 15, 8, 12);
         BunkerMod.glowProp("morgue_drawers", PropBlock.Kind.LOCKER, true, 0, 1, 0, 2, 15, 16, 14);
     }
+
+    static void registerHaunt2() {
+        BunkerMod.prop("grandfather_clock", PropBlock.Kind.PROP, true, 4.0, 0.0, 5.0, 12.0, 16.0, 11.0);
+        BunkerMod.prop("rocking_chair", PropBlock.Kind.PROP, false, 2.0, 0.0, 2.0, 14.0, 15.0, 14.0);
+        BunkerMod.prop("sheet_covered_body", PropBlock.Kind.PROP, false, 2.0, 0.0, 1.0, 14.0, 4.0, 15.0);
+        BunkerMod.prop("reel_to_reel_recorder", PropBlock.Kind.RADIO, false, 1.0, 0.0, 3.0, 15.0, 7.0, 13.0);
+        BunkerMod.glowProp("specimen_jar_shelf", PropBlock.Kind.PROP, false, 6, 1.0, 0.0, 3.0, 15.0, 15.0, 13.0);
+        BunkerMod.prop("wall_gas_mask", PropBlock.Kind.HOOK, false, 3.0, 2.0, 13.0, 13.0, 14.0, 16.0);
+        BunkerMod.prop("straitjacket_hook", PropBlock.Kind.HOOK, false, 2.0, 1.0, 6.0, 14.0, 16.0, 10.0);
+        BunkerMod.prop("hanging_birdcage", PropBlock.Kind.HOOK, false, 5.0, 2.0, 5.0, 11.0, 16.0, 11.0);
+        BunkerMod.prop("baby_crib", PropBlock.Kind.PROP, false, 1.0, 0.0, 1.0, 15.0, 10.0, 15.0);
+        BunkerMod.glowProp("film_projector", PropBlock.Kind.RADIO, false, 8, 3.0, 0.0, 4.0, 16.0, 13.0, 12.0);
+        BunkerMod.prop("wheelchair", PropBlock.Kind.PROP, false, 2.0, 2.0, 3.0, 14.0, 14.0, 14.0);
+        BunkerMod.prop("bloody_hospital_bed", PropBlock.Kind.PROP, false, 1.0, 0.0, 0.0, 15.0, 12.0, 16.0);
+        BunkerMod.prop("iv_stand", PropBlock.Kind.PROP, false, 5.0, 0.0, 6.0, 11.0, 16.0, 10.0);
+        BunkerMod.prop("hanging_body_bag", PropBlock.Kind.HOOK, false, 5.0, 1.0, 6.0, 11.0, 16.0, 10.0);
+        BunkerMod.prop("standing_mirror", PropBlock.Kind.EYES, false, 2.0, 0.0, 6.0, 14.0, 15.0, 10.0);
+        BunkerMod.prop("ventriloquist_dummy", PropBlock.Kind.DOLL, false, 2.0, 0.0, 5.5, 14.0, 16.0, 10.5);
+        BunkerMod.prop("scarecrow_effigy", PropBlock.Kind.STALKER, false, 1.0, 0.0, 5.5, 15.0, 16.0, 10.5);
+        BunkerMod.prop("open_coffin", PropBlock.Kind.PROP, false, 3.0, 0.0, 0.0, 13.0, 6.0, 16.0);
+        BunkerMod.prop("dentist_chair", PropBlock.Kind.PROP, false, 3.0, 0.0, 0.0, 13.0, 16.0, 13.0);
+        BunkerMod.prop("electric_chair", PropBlock.Kind.PROP, false, 2.0, 0.0, 2.0, 14.0, 16.0, 14.0);
+        BunkerMod.prop("bone_pile", PropBlock.Kind.PROP, false, 2.0, 0.0, 2.0, 14.0, 8.0, 14.0);
+        BunkerMod.glowProp("red_hanging_lantern", PropBlock.Kind.CANDLES, false, 10, 4.0, 4.0, 4.0, 12.0, 16.0, 12.0);
+        BunkerMod.prop("music_box_ballerina", PropBlock.Kind.PHONE, false, 3.0, 0.0, 4.0, 13.0, 12.0, 12.0);
+        BunkerMod.blood("ceiling_handprints");
+        BunkerMod.blood("deep_scratches");
+        BunkerMod.blood("wet_footprints");
+        BunkerMod.blood("black_ooze");
+        BunkerMod.blood("watching_eye");
+        BunkerMod.blood("bite_marks");
+        BunkerMod.blood("tally_marks");
+        BunkerMod.blood("ritual_circle");
+        BunkerMod.blood("skull_graffiti");
+        BunkerMod.blood("he_sees_you_text");
+        BunkerMod.blood("child_drawing");
+        BunkerMod.blood("hair_clumps");
+        BunkerMod.blood("mold_patch");
+        BunkerMod.blood("cobweb_corner");
+        effect("pulsing_flesh_wall", 3, EffectBlock.Kind.CRIMSON, SoundType.SLIME_BLOCK);
+        BunkerMod.structure("eyeball_wall", Block::new, false);
+        BunkerMod.structure("bone_wall", Block::new, false);
+        BunkerMod.structure("hair_wall", Block::new, false);
+        BunkerMod.structure("cocoon_web_block", Block::new, false);
+        effect("tar_block", 0, EffectBlock.Kind.CRIMSON, SoundType.SLIME_BLOCK);
+        effect("tumor_block", 2, EffectBlock.Kind.CRIMSON, SoundType.SLIME_BLOCK);
+        BunkerMod.structure("teeth_wall", Block::new, false);
+        BunkerMod.structure("vein_floor", Block::new, false);
+    }
 }

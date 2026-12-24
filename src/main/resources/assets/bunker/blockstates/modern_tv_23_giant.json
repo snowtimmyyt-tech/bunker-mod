@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=true": {
+   "model": "bunker:block/modern_tv_23_giant"
+  },
+  "facing=north,on=false": {
+   "model": "bunker:block/modern_tv_23_giant"
+  },
+  "facing=east,on=true": {
+   "model": "bunker:block/modern_tv_23_giant",
+   "y": 90
+  },
+  "facing=east,on=false": {
+   "model": "bunker:block/modern_tv_23_giant",
+   "y": 90
+  },
+  "facing=south,on=true": {
+   "model": "bunker:block/modern_tv_23_giant",
+   "y": 180
+  },
+  "facing=south,on=false": {
+   "model": "bunker:block/modern_tv_23_giant",
+   "y": 180
+  },
+  "facing=west,on=true": {
+   "model": "bunker:block/modern_tv_23_giant",
+   "y": 270
+  },
+  "facing=west,on=false": {
+   "model": "bunker:block/modern_tv_23_giant",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=true": {
+   "model": "bunker:block/radio_boombox_on_large"
+  },
+  "facing=north,on=false": {
+   "model": "bunker:block/radio_boombox_off_large"
+  },
+  "facing=east,on=true": {
+   "model": "bunker:block/radio_boombox_on_large",
+   "y": 90
+  },
+  "facing=east,on=false": {
+   "model": "bunker:block/radio_boombox_off_large",
+   "y": 90
+  },
+  "facing=south,on=true": {
+   "model": "bunker:block/radio_boombox_on_large",
+   "y": 180
+  },
+  "facing=south,on=false": {
+   "model": "bunker:block/radio_boombox_off_large",
+   "y": 180
+  },
+  "facing=west,on=true": {
+   "model": "bunker:block/radio_boombox_on_large",
+   "y": 270
+  },
+  "facing=west,on=false": {
+   "model": "bunker:block/radio_boombox_off_large",
+   "y": 270
+  }
+ }
+}

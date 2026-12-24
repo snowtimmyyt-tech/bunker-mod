@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bunker:block/grandfather_clock"
+  },
+  "facing=east": {
+   "model": "bunker:block/grandfather_clock",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/grandfather_clock",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/grandfather_clock",
+   "y": 270
+  }
+ }
+}

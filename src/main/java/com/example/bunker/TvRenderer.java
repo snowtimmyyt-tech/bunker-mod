@@ -20,6 +20,7 @@ public class TvRenderer implements BlockEntityRenderer<TvBlockEntity, TvRenderer
     public static class State extends BlockEntityRenderState {
         Identifier picture;
         float turn;
+        float scale = 1.0F;
     }
 
     @Override
@@ -34,6 +35,7 @@ public class TvRenderer implements BlockEntityRenderer<TvBlockEntity, TvRenderer
         boolean on = tv.getBlockState().getBlock() instanceof TvBlock && tv.getBlockState().getValue(TvBlock.ON);
         state.picture = on ? TvScreens.texture(tv) : null;
         Direction facing = on ? tv.getBlockState().getValue(TvBlock.FACING) : Direction.NORTH;
+        state.scale = tv.getBlockState().getBlock() instanceof TvBlock tvBlock ? tvBlock.scale : 1.0F;
         state.turn = 180.0F - facing.toYRot();
     }
 
@@ -46,7 +48,9 @@ public class TvRenderer implements BlockEntityRenderer<TvBlockEntity, TvRenderer
         poseStack.mulPose(new Matrix4f().rotationY((float) Math.toRadians(state.turn)));
         poseStack.translate(-0.5F, 0.0F, -0.5F);
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(state.picture), (pose, buffer) -> {
-            float left = 13 / 16F, right = 5 / 16F, bottom = 2 / 16F, top = 10 / 16F, z = 1.95F / 16F;
+            float k = state.scale;
+            float left = 0.5F + (13 / 16F - 0.5F) * k, right = 0.5F + (5 / 16F - 0.5F) * k;
+            float bottom = 2 / 16F * k, top = 10 / 16F * k, z = 0.5F + (1.95F / 16F - 0.5F) * k;
             vertex(buffer, pose, left, top, z, 0, 0);
             vertex(buffer, pose, left, bottom, z, 0, 1);
             vertex(buffer, pose, right, bottom, z, 1, 1);

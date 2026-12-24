@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bunker:block/bloody_hospital_bed"
+  },
+  "facing=east": {
+   "model": "bunker:block/bloody_hospital_bed",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/bloody_hospital_bed",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/bloody_hospital_bed",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "j": "bunker:block/straitjacket_hook_j",
+  "m": "bunker:block/straitjacket_hook_m",
+  "particle": "bunker:block/straitjacket_hook_j"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    1,
+    6
+   ],
+   "to": [
+    11,
+    14,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#j"
+    },
+    "south": {
+     "texture": "#j"
+    },
+    "east": {
+     "texture": "#j"
+    },
+    "west": {
+     "texture": "#j"
+    },
+    "up": {
+     "texture": "#j"
+    },
+    "down": {
+     "texture": "#j"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    6,
+    7
+   ],
+   "to": [
+    5,
+    12,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#j"
+    },
+    "south": {
+     "texture": "#j"
+    },
+    "east": {
+     "texture": "#j"
+    },
+    "west": {
+     "texture": "#j"
+    },
+    "up": {
+     "texture": "#j"
+    },
+    "down": {
+     "texture": "#j"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    6,
+    7
+   ],
+   "to": [
+    14,
+    12,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#j"
+    },
+    "south": {
+     "texture": "#j"
+    },
+    "east": {
+     "texture": "#j"
+    },
+    "west": {
+     "texture": "#j"
+    },
+    "up": {
+     "texture": "#j"
+    },
+    "down": {
+     "texture": "#j"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    14,
+    7
+   ],
+   "to": [
+    9,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#m"
+    },
+    "south": {
+     "texture": "#m"
+    },
+    "east": {
+     "texture": "#m"
+    },
+    "west": {
+     "texture": "#m"
+    },
+    "up": {
+     "texture": "#m"
+    },
+    "down": {
+     "texture": "#m"
+    }
+   }
+  }
+ ]
+}

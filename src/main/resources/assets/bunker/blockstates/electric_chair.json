@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bunker:block/electric_chair"
+  },
+  "facing=east": {
+   "model": "bunker:block/electric_chair",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/electric_chair",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/electric_chair",
+   "y": 270
+  }
+ }
+}

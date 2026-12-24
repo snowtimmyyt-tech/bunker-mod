@@ -24,6 +24,7 @@ public class BunkerClient implements ClientModInitializer {
         BlockEntityRenderers.register(BunkerMod.tvEntity, context -> new TvRenderer());
         ClientTickEvents.END_CLIENT_TICK.register(TvScreens::tick);
         ClientTickEvents.END_CLIENT_TICK.register(RadioPlayers::tick);
+        ClientTickEvents.END_CLIENT_TICK.register(WireView::tick);
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
             if (world.isClientSide() && world.getBlockState(hit.getBlockPos()).getBlock() instanceof RadioBlock
                     && world.getBlockState(hit.getBlockPos()).getValue(RadioBlock.ON)

@@ -1,40 +1,40 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "a": "bunker:block/iv_stand_a",
+  "m": "bunker:block/iv_stand_m",
   "b": "bunker:block/iv_stand_b",
-  "particle": "bunker:block/iv_stand_a"
+  "particle": "bunker:block/iv_stand_m"
  },
  "elements": [
   {
    "from": [
-    4,
+    6,
     0,
-    4
+    6
    ],
    "to": [
-    12,
+    10,
     1,
-    12
+    10
    ],
    "faces": {
     "north": {
-     "texture": "#a"
+     "texture": "#m"
     },
     "south": {
-     "texture": "#a"
+     "texture": "#m"
     },
     "east": {
-     "texture": "#a"
+     "texture": "#m"
     },
     "west": {
-     "texture": "#a"
+     "texture": "#m"
     },
     "up": {
-     "texture": "#a"
+     "texture": "#m"
     },
     "down": {
-     "texture": "#a"
+     "texture": "#m"
     }
    }
   },
@@ -51,35 +51,67 @@
    ],
    "faces": {
     "north": {
-     "texture": "#a"
+     "texture": "#m"
     },
     "south": {
-     "texture": "#a"
+     "texture": "#m"
     },
     "east": {
-     "texture": "#a"
+     "texture": "#m"
     },
     "west": {
-     "texture": "#a"
+     "texture": "#m"
     },
     "up": {
-     "texture": "#a"
+     "texture": "#m"
     },
     "down": {
-     "texture": "#a"
+     "texture": "#m"
     }
    }
   },
   {
    "from": [
-    9,
-    10,
+    5,
+    13,
     7
    ],
    "to": [
-    12,
-    15,
+    11,
+    14,
     9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#m"
+    },
+    "south": {
+     "texture": "#m"
+    },
+    "east": {
+     "texture": "#m"
+    },
+    "west": {
+     "texture": "#m"
+    },
+    "up": {
+     "texture": "#m"
+    },
+    "down": {
+     "texture": "#m"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    8,
+    7.5
+   ],
+   "to": [
+    10,
+    13,
+    8.5
    ],
    "faces": {
     "north": {

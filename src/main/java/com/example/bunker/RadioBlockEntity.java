@@ -14,10 +14,43 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 /** Remembers the station URL and syncs it to nearby players. */
 public class RadioBlockEntity extends BlockEntity {
+    public static final int MAX_SPEAKERS = 8;
     private String url = "";
+    private final java.util.List<BlockPos> speakers = new java.util.ArrayList<>();
 
     public RadioBlockEntity(BlockPos pos, BlockState state) {
         super(BunkerMod.radioEntity, pos, state);
+    }
+
+    public java.util.List<BlockPos> speakers() {
+        return speakers;
+    }
+
+    public void addSpeaker(BlockPos pos) {
+        if (speakers.size() < MAX_SPEAKERS && !speakers.contains(pos)) speakers.add(pos.immutable());
+        changed();
+    }
+
+    public boolean removeSpeaker(BlockPos pos) {
+        boolean removed = speakers.remove(pos);
+        if (removed) changed();
+        return removed;
+    }
+
+    public void clearSpeakers() {
+        speakers.clear();
+        changed();
+    }
+
+    /** Forgets speakers that were broken since they were wired. */
+    public void pruneSpeakers() {
+        if (level == null) return;
+        if (speakers.removeIf(p -> level.isLoaded(p) && !(level.getBlockState(p).getBlock() instanceof SpeakerBlock))) changed();
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
     }
 
     public String url() {
@@ -34,12 +67,25 @@ public class RadioBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putString("url", url);
+        StringBuilder list = new StringBuilder();
+        for (BlockPos p : speakers) list.append(p.getX()).append(',').append(p.getY()).append(',').append(p.getZ()).append(';');
+        output.putString("speakers", list.toString());
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         url = input.getStringOr("url", "");
+        speakers.clear();
+        for (String part : input.getStringOr("speakers", "").split(";")) {
+            String[] xyz = part.split(",");
+            if (xyz.length != 3) continue;
+            try {
+                speakers.add(new BlockPos(Integer.parseInt(xyz[0]), Integer.parseInt(xyz[1]), Integer.parseInt(xyz[2])));
+            } catch (NumberFormatException ignored) {
+                // skip a damaged entry
+            }
+        }
     }
 
     @Override

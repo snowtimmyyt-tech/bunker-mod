@@ -1,0 +1,199 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "case": "bunker:block/radio_old_radio_case",
+  "trim": "bunker:block/radio_trim",
+  "front": "bunker:block/radio_old_radio_off",
+  "particle": "bunker:block/radio_old_radio_case"
+ },
+ "elements": [
+  {
+   "from": [
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    20.0,
+    18.0,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#front",
+     "uv": [
+      0,
+      0,
+      12,
+      9
+     ]
+    },
+    "south": {
+     "texture": "#case",
+     "uv": [
+      2,
+      7,
+      14,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#case",
+     "uv": [
+      4,
+      7,
+      12,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#case",
+     "uv": [
+      4,
+      7,
+      12,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#case",
+     "uv": [
+      2,
+      4,
+      14,
+      12
+     ]
+    },
+    "down": {
+     "texture": "#case",
+     "uv": [
+      2,
+      4,
+      14,
+      12
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    -2.0,
+    18.0,
+    4.0
+   ],
+   "to": [
+    4.0,
+    20.0,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#case",
+     "uv": [
+      10,
+      6,
+      13,
+      7
+     ]
+    },
+    "south": {
+     "texture": "#case",
+     "uv": [
+      3,
+      6,
+      6,
+      7
+     ]
+    },
+    "east": {
+     "texture": "#case",
+     "uv": [
+      6,
+      6,
+      10,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#case",
+     "uv": [
+      6,
+      6,
+      10,
+      7
+     ]
+    },
+    "up": {
+     "texture": "#case",
+     "uv": [
+      3,
+      6,
+      6,
+      10
+     ]
+    },
+    "down": {
+     "texture": "#case",
+     "uv": [
+      3,
+      6,
+      6,
+      10
+     ]
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "scale": [
+    0.3125,
+    0.3125,
+    0.3125
+   ]
+  },
+  "ground": {
+   "scale": [
+    0.125,
+    0.125,
+    0.125
+   ]
+  },
+  "fixed": {
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "scale": [
+    0.1875,
+    0.1875,
+    0.1875
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "scale": [
+    0.2,
+    0.2,
+    0.2
+   ]
+  }
+ }
+}

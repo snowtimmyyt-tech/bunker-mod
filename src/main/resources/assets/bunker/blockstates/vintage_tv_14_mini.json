@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=true": {
+   "model": "bunker:block/vintage_tv_14_mini"
+  },
+  "facing=north,on=false": {
+   "model": "bunker:block/vintage_tv_14_mini"
+  },
+  "facing=east,on=true": {
+   "model": "bunker:block/vintage_tv_14_mini",
+   "y": 90
+  },
+  "facing=east,on=false": {
+   "model": "bunker:block/vintage_tv_14_mini",
+   "y": 90
+  },
+  "facing=south,on=true": {
+   "model": "bunker:block/vintage_tv_14_mini",
+   "y": 180
+  },
+  "facing=south,on=false": {
+   "model": "bunker:block/vintage_tv_14_mini",
+   "y": 180
+  },
+  "facing=west,on=true": {
+   "model": "bunker:block/vintage_tv_14_mini",
+   "y": 270
+  },
+  "facing=west,on=false": {
+   "model": "bunker:block/vintage_tv_14_mini",
+   "y": 270
+  }
+ }
+}

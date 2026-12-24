@@ -29,13 +29,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class RadioBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ON = BooleanProperty.create("on");
-    private static final VoxelShape SHAPE = Block.box(1, 0, 3, 15, 10, 13);
+    public final VoxelShape shape;
 
     public final boolean modern;
 
     public RadioBlock(boolean modern, Properties props) {
+        this(modern, 1.0F, props);
+    }
+
+    public RadioBlock(boolean modern, float scale, Properties props) {
         super(props);
         this.modern = modern;
+        this.shape = BunkerShapes.scaled(new double[]{1, 0, 3, 15, 10, 13}, scale);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ON, false));
     }
 
@@ -58,12 +63,15 @@ public class RadioBlock extends Block implements EntityBlock {
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (!level.isClientSide() || type != BunkerMod.radioEntity) return null;
-        return (BlockEntityTicker<T>) (BlockEntityTicker<RadioBlockEntity>) (l, pos, s, radio) -> RadioPlayers.touch(radio);
+        return (BlockEntityTicker<T>) (BlockEntityTicker<RadioBlockEntity>) (l, pos, s, radio) -> {
+            WireView.register(radio);
+            RadioPlayers.touch(radio);
+        };
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return shape;
     }
 
     @Override
@@ -86,7 +94,10 @@ public class RadioBlock extends Block implements EntityBlock {
     protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, RandomSource random) {
         if (!state.getValue(ON)) return;
         if (level.getBlockEntity(pos) instanceof RadioBlockEntity radio && radio.url().isEmpty() && random.nextInt(3) == 0) {
-            level.playSound(null, pos, BunkerSounds.LOGS[random.nextInt(BunkerSounds.LOGS.length)], SoundSource.BLOCKS, 1.4F, 1.0F);
+            var log = BunkerSounds.LOGS[random.nextInt(BunkerSounds.LOGS.length)];
+            level.playSound(null, pos, log, SoundSource.BLOCKS, 1.4F, 1.0F);
+            radio.pruneSpeakers();
+            for (BlockPos speaker : radio.speakers()) level.playSound(null, speaker, log, SoundSource.BLOCKS, 1.2F, 1.0F);
         }
         level.scheduleTick(pos, this, 120 + random.nextInt(160));
     }

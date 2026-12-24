@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bunker:block/specimen_jar_shelf"
+  },
+  "facing=east": {
+   "model": "bunker:block/specimen_jar_shelf",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/specimen_jar_shelf",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/specimen_jar_shelf",
+   "y": 270
+  }
+ }
+}

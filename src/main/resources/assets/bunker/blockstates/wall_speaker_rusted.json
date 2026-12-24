@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "bunker:block/wall_speaker_rusted"
+  },
+  "facing=down": {
+   "model": "bunker:block/wall_speaker_rusted",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "bunker:block/wall_speaker_rusted",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/wall_speaker_rusted",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/wall_speaker_rusted",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "bunker:block/wall_speaker_rusted",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

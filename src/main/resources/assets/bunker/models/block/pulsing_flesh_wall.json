@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "bunker:block/pulsing_flesh_wall"
+ }
+}

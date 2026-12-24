@@ -30,6 +30,11 @@ public final class RadioPlayers {
         BlockPos pos = radio.getBlockPos();
         BlockState state = radio.getBlockState();
         double distance = Math.sqrt(client.player.blockPosition().distSqr(pos));
+        for (BlockPos speaker : radio.speakers()) {   // wired speakers make the radio audible around them too
+            if (client.level.getBlockState(speaker).getBlock() instanceof SpeakerBlock) {
+                distance = Math.min(distance, Math.sqrt(client.player.blockPosition().distSqr(speaker)));
+            }
+        }
         if (!state.getValue(RadioBlock.ON) || radio.url().isEmpty() || distance > RANGE) return;
         Entry entry = STREAMS.computeIfAbsent(pos.immutable(), p -> new Entry());
         entry.seen = client.level.getGameTime();

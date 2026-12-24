@@ -1,0 +1,267 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "case": "bunker:block/tv_case_modern_tv_08",
+  "front": "bunker:block/tv_front_modern_tv_08",
+  "metal": "bunker:block/tv_metal",
+  "particle": "bunker:block/tv_case_modern_tv_08"
+ },
+ "elements": [
+  {
+   "from": [
+    -6.0,
+    2.0,
+    -4.0
+   ],
+   "to": [
+    22.0,
+    24.0,
+    2.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#front",
+     "uv": [
+      1,
+      4,
+      15,
+      15
+     ]
+    },
+    "south": {
+     "texture": "#case",
+     "uv": [
+      1,
+      4,
+      15,
+      15
+     ]
+    },
+    "east": {
+     "texture": "#case",
+     "uv": [
+      11,
+      4,
+      14,
+      15
+     ]
+    },
+    "west": {
+     "texture": "#case",
+     "uv": [
+      2,
+      4,
+      5,
+      15
+     ]
+    },
+    "up": {
+     "texture": "#case",
+     "uv": [
+      1,
+      2,
+      15,
+      5
+     ]
+    },
+    "down": {
+     "texture": "#case",
+     "uv": [
+      1,
+      11,
+      15,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    0.0,
+    -2.0
+   ],
+   "to": [
+    16.0,
+    1.2,
+    8.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      4,
+      15.4,
+      12,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      4,
+      15.4,
+      12,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      8,
+      15.4,
+      13,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      3,
+      15.4,
+      8,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      4,
+      3,
+      12,
+      8
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      4,
+      8,
+      12,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    1.2,
+    -1.0
+   ],
+   "to": [
+    10.0,
+    2.0,
+    2.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      7,
+      15,
+      9,
+      15.4
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      7,
+      15,
+      9,
+      15.4
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      11,
+      15,
+      12.5,
+      15.4
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      3.5,
+      15,
+      5,
+      15.4
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      7,
+      3.5,
+      9,
+      5
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      7,
+      11,
+      9,
+      12.5
+     ]
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "scale": [
+    0.3125,
+    0.3125,
+    0.3125
+   ]
+  },
+  "ground": {
+   "scale": [
+    0.125,
+    0.125,
+    0.125
+   ]
+  },
+  "fixed": {
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "scale": [
+    0.1875,
+    0.1875,
+    0.1875
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "scale": [
+    0.2,
+    0.2,
+    0.2
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bunker:block/music_box_ballerina"
+  },
+  "facing=east": {
+   "model": "bunker:block/music_box_ballerina",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/music_box_ballerina",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/music_box_ballerina",
+   "y": 270
+  }
+ }
+}
