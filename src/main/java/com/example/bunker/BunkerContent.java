@@ -328,7 +328,7 @@ final class BunkerContent {
         BunkerMod.prop("open_coffin", PropBlock.Kind.PROP, false, 3.0, 0.0, 0.0, 13.0, 6.0, 16.0);
         BunkerMod.prop("dentist_chair", PropBlock.Kind.PROP, false, 3.0, 0.0, 0.0, 13.0, 16.0, 13.0);
         BunkerMod.prop("electric_chair", PropBlock.Kind.PROP, false, 2.0, 0.0, 2.0, 14.0, 16.0, 14.0);
-        BunkerMod.prop("scattered_bones", PropBlock.Kind.PROP, false, 2.0, 0.0, 2.0, 14.0, 8.0, 14.0);
+        BunkerMod.prop("femur_heap", PropBlock.Kind.PROP, false, 2.0, 0.0, 2.0, 14.0, 8.0, 14.0);
         BunkerMod.glowProp("red_hanging_lantern", PropBlock.Kind.CANDLES, false, 10, 4.0, 4.0, 4.0, 12.0, 16.0, 12.0);
         BunkerMod.prop("music_box_ballerina", PropBlock.Kind.PHONE, false, 3.0, 0.0, 4.0, 13.0, 12.0, 12.0);
         BunkerMod.blood("ceiling_handprints");

@@ -1,104 +1,39 @@
 {
- "parent": "minecraft:block/block",
+ "ambientocclusion": false,
  "textures": {
-  "a": "bunker:block/scattered_bones_a",
-  "k": "bunker:block/scattered_bones_k",
-  "particle": "bunker:block/scattered_bones_a"
+  "t": "bunker:block/scattered_bones",
+  "particle": "bunker:block/scattered_bones"
  },
  "elements": [
   {
    "from": [
-    2,
     0,
-    2
+    0.1,
+    0
    ],
    "to": [
-    14,
-    3,
-    14
+    16,
+    0.1,
+    16
    ],
    "faces": {
-    "north": {
-     "texture": "#a"
-    },
-    "south": {
-     "texture": "#a"
-    },
-    "east": {
-     "texture": "#a"
-    },
-    "west": {
-     "texture": "#a"
-    },
     "up": {
-     "texture": "#a"
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
     },
     "down": {
-     "texture": "#a"
-    }
-   }
-  },
-  {
-   "from": [
-    4,
-    3,
-    4
-   ],
-   "to": [
-    11,
-    5,
-    11
-   ],
-   "faces": {
-    "north": {
-     "texture": "#a"
-    },
-    "south": {
-     "texture": "#a"
-    },
-    "east": {
-     "texture": "#a"
-    },
-    "west": {
-     "texture": "#a"
-    },
-    "up": {
-     "texture": "#a"
-    },
-    "down": {
-     "texture": "#a"
-    }
-   }
-  },
-  {
-   "from": [
-    6,
-    5,
-    6
-   ],
-   "to": [
-    9,
-    8,
-    9
-   ],
-   "faces": {
-    "north": {
-     "texture": "#k"
-    },
-    "south": {
-     "texture": "#k"
-    },
-    "east": {
-     "texture": "#k"
-    },
-    "west": {
-     "texture": "#k"
-    },
-    "up": {
-     "texture": "#k"
-    },
-    "down": {
-     "texture": "#k"
+     "texture": "#t",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
     }
    }
   }

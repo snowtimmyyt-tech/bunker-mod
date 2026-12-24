@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "bunker:block/femur_heap"
+  },
+  "facing=east": {
+   "model": "bunker:block/femur_heap",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "bunker:block/femur_heap",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "bunker:block/femur_heap",
+   "y": 270
+  }
+ }
+}

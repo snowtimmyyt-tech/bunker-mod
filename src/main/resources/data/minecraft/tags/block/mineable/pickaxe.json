@@ -266,6 +266,7 @@
   "bunker:creeping_mold_patch",
   "bunker:corner_cobwebs",
   "bunker:scattered_bones",
-  "bunker:wall_tally_marks"
+  "bunker:wall_tally_marks",
+  "bunker:femur_heap"
  ]
 }
