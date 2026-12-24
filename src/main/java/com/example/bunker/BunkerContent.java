@@ -320,7 +320,7 @@ final class BunkerContent {
         BunkerMod.glowProp("film_projector", PropBlock.Kind.RADIO, false, 8, 3.0, 0.0, 4.0, 16.0, 13.0, 12.0);
         BunkerMod.prop("wheelchair", PropBlock.Kind.PROP, false, 2.0, 2.0, 3.0, 14.0, 14.0, 14.0);
         BunkerMod.prop("bloody_hospital_bed", PropBlock.Kind.PROP, false, 1.0, 0.0, 0.0, 15.0, 12.0, 16.0);
-        BunkerMod.prop("iv_stand", PropBlock.Kind.PROP, false, 5.0, 0.0, 6.0, 11.0, 16.0, 10.0);
+        BunkerMod.prop("iv_drip_stand", PropBlock.Kind.PROP, false, 5.0, 0.0, 6.0, 11.0, 16.0, 10.0);
         BunkerMod.prop("hanging_body_bag", PropBlock.Kind.HOOK, false, 5.0, 1.0, 6.0, 11.0, 16.0, 10.0);
         BunkerMod.prop("standing_mirror", PropBlock.Kind.EYES, false, 2.0, 0.0, 6.0, 14.0, 15.0, 10.0);
         BunkerMod.prop("ventriloquist_dummy", PropBlock.Kind.DOLL, false, 2.0, 0.0, 5.5, 14.0, 16.0, 10.5);
@@ -343,8 +343,8 @@ final class BunkerContent {
         BunkerMod.blood("he_sees_you_text");
         BunkerMod.blood("child_drawing");
         BunkerMod.blood("hair_clumps");
-        BunkerMod.blood("mold_patch");
-        BunkerMod.blood("cobweb_corner");
+        BunkerMod.blood("creeping_mold_patch");
+        BunkerMod.blood("corner_cobwebs");
         effect("pulsing_flesh_wall", 3, EffectBlock.Kind.CRIMSON, SoundType.SLIME_BLOCK);
         BunkerMod.structure("eyeball_wall", Block::new, false);
         BunkerMod.structure("bone_wall", Block::new, false);

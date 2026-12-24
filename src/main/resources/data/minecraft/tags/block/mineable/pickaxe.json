@@ -261,6 +261,9 @@
   "bunker:tar_block",
   "bunker:tumor_block",
   "bunker:teeth_wall",
-  "bunker:vein_floor"
+  "bunker:vein_floor",
+  "bunker:iv_drip_stand",
+  "bunker:creeping_mold_patch",
+  "bunker:corner_cobwebs"
  ]
 }

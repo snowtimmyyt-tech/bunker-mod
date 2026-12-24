@@ -892,5 +892,8 @@
   "block.bunker.tar_block": "Tar Block",
   "block.bunker.tumor_block": "Tumor Block",
   "block.bunker.teeth_wall": "Teeth Wall",
-  "block.bunker.vein_floor": "Vein Floor"
+  "block.bunker.vein_floor": "Vein Floor",
+  "block.bunker.iv_drip_stand": "IV Drip Stand",
+  "block.bunker.creeping_mold_patch": "Creeping Mold Patch",
+  "block.bunker.corner_cobwebs": "Corner Cobwebs"
 }
