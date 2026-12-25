@@ -13,12 +13,54 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /** Persists the selected TV source and synchronizes it to nearby clients. */
-public class TvBlockEntity extends BlockEntity {
+public class TvBlockEntity extends BlockEntity implements SpeakerHost {
     private String mediaType = "youtube";
     private String url = "";
+    private final java.util.List<BlockPos> speakers = new java.util.ArrayList<>();
 
     public TvBlockEntity(BlockPos pos, BlockState state) {
         super(BunkerMod.tvEntity, pos, state);
+    }
+
+    @Override
+    public BlockEntity entity() {
+        return this;
+    }
+
+    @Override
+    public java.util.List<BlockPos> speakers() {
+        return speakers;
+    }
+
+    @Override
+    public void addSpeaker(BlockPos pos) {
+        if (speakers.size() < MAX_SPEAKERS && !speakers.contains(pos)) speakers.add(pos.immutable());
+        changed();
+    }
+
+    @Override
+    public boolean removeSpeaker(BlockPos pos) {
+        boolean removed = speakers.remove(pos);
+        if (removed) changed();
+        return removed;
+    }
+
+    @Override
+    public void clearSpeakers() {
+        speakers.clear();
+        changed();
+    }
+
+    /** Forgets speakers that were broken since they were wired. */
+    @Override
+    public void pruneSpeakers() {
+        if (level == null) return;
+        if (speakers.removeIf(p -> level.isLoaded(p) && !(level.getBlockState(p).getBlock() instanceof SpeakerBlock))) changed();
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
     }
 
     public String mediaType() {
@@ -47,6 +89,9 @@ public class TvBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         output.putString("url", url);
         output.putString("media_type", mediaType);
+        StringBuilder list = new StringBuilder();
+        for (BlockPos p : speakers) list.append(p.getX()).append(',').append(p.getY()).append(',').append(p.getZ()).append(';');
+        output.putString("speakers", list.toString());
     }
 
     @Override
@@ -54,6 +99,16 @@ public class TvBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         url = input.getStringOr("url", "");
         mediaType = input.getStringOr("media_type", "youtube");
+        speakers.clear();
+        for (String part : input.getStringOr("speakers", "").split(";")) {
+            String[] xyz = part.split(",");
+            if (xyz.length != 3) continue;
+            try {
+                speakers.add(new BlockPos(Integer.parseInt(xyz[0]), Integer.parseInt(xyz[1]), Integer.parseInt(xyz[2])));
+            } catch (NumberFormatException ignored) {
+                // skip a damaged entry
+            }
+        }
         if (!mediaType.equals("youtube") && !mediaType.equals("twitch") && !mediaType.equals("picture")) {
             mediaType = "youtube";
         }

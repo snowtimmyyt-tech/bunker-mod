@@ -13,8 +13,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /** Remembers the station URL and syncs it to nearby players. */
-public class RadioBlockEntity extends BlockEntity {
-    public static final int MAX_SPEAKERS = 8;
+public class RadioBlockEntity extends BlockEntity implements SpeakerHost {
     private String url = "";
     private final java.util.List<BlockPos> speakers = new java.util.ArrayList<>();
 
@@ -22,27 +21,37 @@ public class RadioBlockEntity extends BlockEntity {
         super(BunkerMod.radioEntity, pos, state);
     }
 
+    @Override
+    public BlockEntity entity() {
+        return this;
+    }
+
+    @Override
     public java.util.List<BlockPos> speakers() {
         return speakers;
     }
 
+    @Override
     public void addSpeaker(BlockPos pos) {
         if (speakers.size() < MAX_SPEAKERS && !speakers.contains(pos)) speakers.add(pos.immutable());
         changed();
     }
 
+    @Override
     public boolean removeSpeaker(BlockPos pos) {
         boolean removed = speakers.remove(pos);
         if (removed) changed();
         return removed;
     }
 
+    @Override
     public void clearSpeakers() {
         speakers.clear();
         changed();
     }
 
     /** Forgets speakers that were broken since they were wired. */
+    @Override
     public void pruneSpeakers() {
         if (level == null) return;
         if (speakers.removeIf(p -> level.isLoaded(p) && !(level.getBlockState(p).getBlock() instanceof SpeakerBlock))) changed();

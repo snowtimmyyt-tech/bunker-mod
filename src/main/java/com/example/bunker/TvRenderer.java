@@ -32,6 +32,7 @@ public class TvRenderer implements BlockEntityRenderer<TvBlockEntity, TvRenderer
     public void extractRenderState(TvBlockEntity tv, State state, float partialTick, Vec3 camera,
                                    ModelFeatureRenderer.CrumblingOverlay breaking) {
         BlockEntityRenderState.extractBase(tv, state, breaking);
+        WireView.register(tv);
         boolean on = tv.getBlockState().getBlock() instanceof TvBlock && tv.getBlockState().getValue(TvBlock.ON);
         state.picture = on ? TvScreens.texture(tv) : null;
         Direction facing = on ? tv.getBlockState().getValue(TvBlock.FACING) : Direction.NORTH;

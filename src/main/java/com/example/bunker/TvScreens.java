@@ -92,6 +92,7 @@ public final class TvScreens {
             Screen screen = entry.getValue();
             BlockState state = client.level.getBlockState(pos);
             double distance = Math.sqrt(client.player.blockPosition().distSqr(pos));
+            if (client.level.getBlockEntity(pos) instanceof TvBlockEntity wired) distance = wired.audioDistance(client.player, client.level);
             if (!(state.getBlock() instanceof TvBlock) || !state.getValue(TvBlock.ON) || distance > 24
                     || !(client.level.getBlockEntity(pos) instanceof TvBlockEntity tv)) {
                 screen.close();

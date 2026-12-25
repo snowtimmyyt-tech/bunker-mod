@@ -15,13 +15,13 @@ public final class WireView {
     private static final Map<BlockPos, Seen> RADIOS = new HashMap<>();
     private static final DustParticleOptions YELLOW = new DustParticleOptions(0xFFE020, 0.55F);
 
-    private record Seen(RadioBlockEntity radio, long time) {}
+    private record Seen(SpeakerHost radio, long time) {}
 
     /** Called from each loaded radio's client ticker. */
-    static void register(RadioBlockEntity radio) {
+    public static void register(SpeakerHost radio) {
         Minecraft client = Minecraft.getInstance();
         if (client.level == null) return;
-        RADIOS.put(radio.getBlockPos().immutable(), new Seen(radio, client.level.getGameTime()));
+        RADIOS.put(radio.entity().getBlockPos().immutable(), new Seen(radio, client.level.getGameTime()));
     }
 
     static boolean holdingConnector(Player player) {
@@ -42,9 +42,9 @@ public final class WireView {
         if (now % 4 != 0 || !holdingConnector(client.player)) return;
         Vec3 eye = client.player.position();
         for (Seen seen : RADIOS.values()) {
-            RadioBlockEntity radio = seen.radio();
-            if (radio.isRemoved() || eye.distanceToSqr(Vec3.atCenterOf(radio.getBlockPos())) > 48 * 48) continue;
-            Vec3 from = Vec3.atCenterOf(radio.getBlockPos()).add(0, 0.35, 0);
+            SpeakerHost radio = seen.radio();
+            if (radio.entity().isRemoved() || eye.distanceToSqr(Vec3.atCenterOf(radio.entity().getBlockPos())) > 48 * 48) continue;
+            Vec3 from = Vec3.atCenterOf(radio.entity().getBlockPos()).add(0, 0.35, 0);
             for (BlockPos speaker : radio.speakers()) {
                 if (!(client.level.getBlockState(speaker).getBlock() instanceof SpeakerBlock)) continue;
                 Vec3 to = Vec3.atCenterOf(speaker);

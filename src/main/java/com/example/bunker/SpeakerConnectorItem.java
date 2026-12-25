@@ -31,34 +31,34 @@ public class SpeakerConnectorItem extends Item {
         if (level.isClientSide() || !(context.getPlayer() instanceof ServerPlayer player)) return InteractionResult.SUCCESS;
         BlockPos pos = context.getClickedPos();
         boolean sneaking = player.isShiftKeyDown();
-        if (level.getBlockEntity(pos) instanceof RadioBlockEntity radio) {
+        if (level.getBlockEntity(pos) instanceof SpeakerHost radio) {
             if (sneaking) {
                 radio.clearSpeakers();
                 say(player, "All speakers disconnected");
             } else {
                 SELECTED.put(player.getUUID(), pos.immutable());
                 radio.pruneSpeakers();
-                say(player, "Radio selected - " + radio.speakers().size() + "/" + RadioBlockEntity.MAX_SPEAKERS + " speakers wired. Now click a speaker.");
+                say(player, "Selected - " + radio.speakers().size() + "/" + SpeakerHost.MAX_SPEAKERS + " speakers wired. Now click a speaker.");
             }
             return InteractionResult.SUCCESS;
         }
         if (level.getBlockState(pos).getBlock() instanceof SpeakerBlock) {
             BlockPos radioPos = SELECTED.get(player.getUUID());
-            if (radioPos == null || !(level.getBlockEntity(radioPos) instanceof RadioBlockEntity radio)) {
-                say(player, "Click a radio first");
+            if (radioPos == null || !(level.getBlockEntity(radioPos) instanceof SpeakerHost radio)) {
+                say(player, "Click a radio or TV first");
                 return InteractionResult.SUCCESS;
             }
             if (sneaking) {
-                say(player, radio.removeSpeaker(pos) ? "Speaker disconnected" : "That speaker was not wired to this radio");
+                say(player, radio.removeSpeaker(pos) ? "Speaker disconnected" : "That speaker was not wired to the selected radio or TV");
             } else if (radio.speakers().contains(pos)) {
                 say(player, "Already connected");
-            } else if (radio.speakers().size() >= RadioBlockEntity.MAX_SPEAKERS) {
-                say(player, "This radio already has " + RadioBlockEntity.MAX_SPEAKERS + " speakers");
+            } else if (radio.speakers().size() >= SpeakerHost.MAX_SPEAKERS) {
+                say(player, "This one already has " + SpeakerHost.MAX_SPEAKERS + " speakers");
             } else if (Math.sqrt(radioPos.distSqr(pos)) > MAX_DISTANCE) {
                 say(player, "Too far away - the wire only reaches " + (int) MAX_DISTANCE + " blocks");
             } else {
                 radio.addSpeaker(pos);
-                say(player, "Speaker connected (" + radio.speakers().size() + "/" + RadioBlockEntity.MAX_SPEAKERS + ")");
+                say(player, "Speaker connected (" + radio.speakers().size() + "/" + SpeakerHost.MAX_SPEAKERS + ")");
             }
             return InteractionResult.SUCCESS;
         }
