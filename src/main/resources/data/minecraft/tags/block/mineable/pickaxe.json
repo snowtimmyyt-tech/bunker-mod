@@ -267,6 +267,8 @@
   "bunker:corner_cobwebs",
   "bunker:scattered_bones",
   "bunker:wall_tally_marks",
-  "bunker:femur_heap"
+  "bunker:femur_heap",
+  "bunker:wall_speaker_angled",
+  "bunker:wall_speaker_slim"
  ]
 }

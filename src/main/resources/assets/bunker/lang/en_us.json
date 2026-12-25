@@ -897,5 +897,7 @@
   "block.bunker.creeping_mold_patch": "Creeping Mold Patch",
   "block.bunker.corner_cobwebs": "Corner Cobwebs",
   "block.bunker.wall_tally_marks": "Wall Tally Marks",
-  "block.bunker.femur_heap": "Femur Heap"
+  "block.bunker.femur_heap": "Femur Heap",
+  "block.bunker.wall_speaker_angled": "Wall Speaker (Angled Bracket)",
+  "block.bunker.wall_speaker_slim": "Wall Speaker (Slim Cabinet)"
 }

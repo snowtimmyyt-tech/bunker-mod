@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bunker",
-  "version": "1.15.0",
+  "version": "1.15.1",
   "name": "Bunker Mod",
   "description": "A horror bunker packed with unsettling props, flickering lights, and a fully interactive CRT television",
   "environment": "*",

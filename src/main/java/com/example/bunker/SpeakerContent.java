@@ -27,6 +27,8 @@ final class SpeakerContent {
         speaker("wall_speaker_bloody", 3, 2, 13, 5, 14);
         speaker("wall_speaker_bar", 0, 5, 16, 3, 11);
         speaker("wall_speaker_sub", 1, 1, 15, 8, 15);
+        speaker("wall_speaker_angled", 3, 2, 13, 12, 14);
+        speaker("wall_speaker_slim", 4, 1, 12, 6, 15);
     }
 
     private static void speaker(String name, double x1, double z1, double x2, double y2, double z2) {
