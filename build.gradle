@@ -1,7 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
-version = '1.15.1'
+version = '1.15.2'
 group = 'com.example.bunker'
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
